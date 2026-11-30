@@ -133,6 +133,52 @@ addLoadMethod("Lean.Grind.CommRing.Poly",
 	    apply(term#1, varpow -> value \ varpow)}),
     Namespace => "Macaulean")
 
+-- A matrix over ZZ or QQ is stored as the list of its rows, with entries
+-- serialized like polynomial coefficients: integers as strings, rationals as
+-- pairs of strings (numerator, denominator).
+matrixEntryToLean = method()
+matrixEntryToLean ZZ := toString
+matrixEntryToLean QQ := x -> {toString numerator x, toString denominator x}
+
+addSaveMethod(Matrix,
+    A -> leanRings#(ring A),
+    A -> applyTable(entries A, matrixEntryToLean),
+    Name => "Matrix",
+    Namespace => "Macaulean")
+
+addLoadMethod("Matrix",
+    (params, data) -> (
+	kk := M2Rings#params;
+	if #data == 0 then map(kk^0, kk^0, 0)
+	else matrix(kk, apply(data, row -> apply(row, fromLean2 kk)))),
+    Namespace => "Macaulean")
+
+----------------------
+-- rank certificates --
+----------------------
+
+-- If B * A' = id over ZZ/p for a square submatrix A' of an integer matrix A,
+-- then det A' is a unit mod p, hence a nonzero integer, so A has rank at least
+-- #rows over every field of characteristic zero (and of characteristic p, when p
+-- is prime). The Lean side checks this
+-- (RankCertificate.check in Macaulean.RankCertificate.Basic).
+rankCertificateModulus = 2147483647
+
+rankCertificate = A -> (
+    p := rankCertificateModulus;
+    A = sub(A, ZZ/p);
+    cols := columnRankProfile mutableMatrix A;
+    rows := rowRankProfile mutableMatrix A_cols;
+    Ainv := inverse A^rows_cols;
+    hashTable {
+	"rows" => rows,
+	"cols" => cols,
+	"modulus" => p,
+	"inverse" => saveMRDI(
+	    matrix applyTable(entries lift(Ainv, ZZ), x -> x % p),
+	    Namespace => "Macaulean",
+	    ToString => false)})
+
 loadCoefficient = R -> x -> (
     if R == "Rat" then {value x#0, value x#1}
     else if R == "Int" then value x
@@ -261,6 +307,17 @@ macauleanServer = () -> (
     registerMethod(server, "factor", (nmrdi) -> (
 	    n := loadMRDI nmrdi;
 	    saveMRDI(toList \ toList factor n)));
+
+    -- input:
+    --   Amrdi: MRDI-serialized matrix over ZZ
+    -- output: a hash table
+    --   "rows", "cols" => indices of a maximal minor A' of A that is invertible mod p
+    --   "modulus"      => the prime p = 2^31 - 1
+    --   "inverse"      => MRDI-serialized integer matrix B, entries in [0, p),
+    --                     with B * A' = id mod p
+    -- so that #rows is the rank of A mod p.
+    registerMethod(server, "rankCertificate", Amrdi -> (
+	    rankCertificate loadMRDI Amrdi));
 
     registerMethod(server, "testMethod", (expr) -> (
 	    toExternalString value expr));
@@ -1041,4 +1098,23 @@ assert Equation(call "{1/1,1:(),null}",
     {"ok", "List", "3", "QQ", "1", "1", "Sequence", "1", "Sequence", "0", "Nothing"})
 assert Equation(call "1/0", {"error"})
 assert Equation(call "2+3", {"ok", "ZZ", "5"})
+///
+
+
+TEST ///
+-- rank certificates
+needsPackage "JSON"
+server = macauleanServer()
+call = A -> (fromJSON handleRequest(server, makeRequest("rankCertificate",
+	    {saveMRDI(A, Namespace => "Macaulean", ToString => false)}, 1)))#"result"
+A = matrix {{1, 2, 3}, {2, 4, 6}, {0, 1, -1}}
+c = call A
+p = c#"modulus"
+assert Equation(#c#"rows", rank A)
+B = loadMRDI toJSON c#"inverse"
+A' = A^(c#"rows")_(c#"cols")
+assert zero sub(B * A' - id_(ZZ^(numrows A')), ZZ/p)
+-- round trip of matrices over QQ
+M = matrix {{1/2, -3}, {0, 5/7}}
+assert Equation(loadMRDI saveMRDI(M, Namespace => "Macaulean"), M)
 ///
