@@ -1,5 +1,6 @@
 # Lean
 /.lake/
+/MacauleanMathlib/.lake/
 /lake-packages/
 /build/
 *.olean

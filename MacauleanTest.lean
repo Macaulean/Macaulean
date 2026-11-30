@@ -2,6 +2,7 @@ import MacauleanTest.Poly
 import MacauleanTest.Uuid
 import MacauleanTest.Benchmarks
 import MacauleanTest.Factorization
+import MacauleanTest.RankCertificate
 import MacauleanTest.IdealMembership
 import MacauleanTest.TestGB5Pts
 import MacauleanTest.Interpreter

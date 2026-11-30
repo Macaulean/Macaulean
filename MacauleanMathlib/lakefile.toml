@@ -1,0 +1,26 @@
+name = "MacauleanMathlib"
+version = "0.1.0"
+defaultTargets = ["MacauleanMathlib"]
+
+# Results of Macaulean that need Mathlib. Downstream projects that already depend on Mathlib
+# require this package from the `MacauleanMathlib` subdirectory of the Macaulean repository:
+#
+#   [[require]]
+#   name = "MacauleanMathlib"
+#   git = "https://github.com/Macaulean/Macaulean"
+#   rev = "<commit>"
+#   subDir = "MacauleanMathlib"
+#
+# Macaulean itself comes along as a dependency.
+
+[[require]]
+name = "Macaulean"
+path = ".."
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "MacauleanMathlib"

@@ -72,3 +72,13 @@ polynomial views, examples of proofs, and the current interpreter-backed boundar
 For the univariate GCD implementation, proved input-derived execution budget,
 total correctness, and reusable worksheet certificates, see
 [GCD verification](docs/m2-gcd.md).
+
+## Rank certificates
+
+Lower bounds on the ranks of explicit integer matrices, computed by Macaulay2 and
+checked by the Lean kernel: `Macaulay2.rankCertificate` asks the server for a
+maximal minor that is invertible mod `p = 2³¹ - 1` together with its inverse,
+`RankCertificate.check` verifies it with `decide +kernel`, and
+`RankCertificate.le_rank_of_check` (in the Mathlib-dependent `MacauleanMathlib`
+package) concludes that the matrix has at least that rank over every field of
+characteristic zero. See [rank certificates](docs/rank-certificates.md).
