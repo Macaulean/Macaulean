@@ -7,7 +7,7 @@ A *rank certificate* for an integer matrix `A` (given by its entry function) con
 indices `rows`, column indices `cols` (both of length `k`), a modulus `p ≥ 2`, and a `k × k`
 matrix `B` of natural numbers with `B · A[rows, cols] ≡ 1 (mod p)`. Then `det A[rows, cols]` is a
 unit mod `p`, hence a nonzero integer, so `A` has rank at least `k` over every field of
-characteristic zero.
+characteristic zero, and also over every field whose characteristic divides `p`.
 
 Macaulay2 computes certificates (the `rankCertificate` method of the Macaulean server; see
 `RankCertificate.Client`). This file is in its own library, `RankCertificate`, which is not

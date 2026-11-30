@@ -15,7 +15,9 @@ For an `m × n` integer matrix `A`, a certificate (`RankCertificate.Cert`) consi
 * a `k × k` matrix `B` of natural numbers with `B · A[rows, cols] ≡ 1 (mod p)`.
 
 Then `det A[rows, cols]` is a unit mod `p`, hence a nonzero integer, so `A` has
-rank at least `k` over every field of characteristic zero. Working mod `p` keeps
+rank at least `k` over every field of characteristic zero. It is also nonzero mod
+every prime dividing `p`, so when `p` is prime (as `2³¹ - 1` is), `A` has rank at
+least `k` over every field of characteristic `p` too. Working mod `p` keeps
 the entries of `B` below `p` and the check in natural-number arithmetic, which the
 kernel performs with GMP.
 
@@ -25,7 +27,7 @@ kernel performs with GMP.
 |---|---|---|
 | `RankCertificate.Basic` | nothing | `Cert`, the checker `check`, `ofRows`, chunk lemmas |
 | `RankCertificate.Client` | the server | `Macaulay2.rankCertificate`, `Cert.toLean` |
-| `MacauleanMathlib.RankCertificate` | Mathlib | soundness: `le_rank_of_check`, `rank_eq_of_check` |
+| `MacauleanMathlib.RankCertificate` | Mathlib | soundness: `le_rank_of_check`, `rank_eq_of_check`, `le_rank_of_check_of_charP` |
 | `rankCertificate` in `m2/Macaulean.m2` | Macaulay2 | column/row rank profiles mod `2³¹ - 1`, and the inverse |
 
 The modules `RankCertificate.*` form their own library, `RankCertificate`, which is not

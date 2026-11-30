@@ -159,7 +159,8 @@ addLoadMethod("Matrix",
 
 -- If B * A' = id over ZZ/p for a square submatrix A' of an integer matrix A,
 -- then det A' is a unit mod p, hence a nonzero integer, so A has rank at least
--- #rows over every field of characteristic zero. The Lean side checks this
+-- #rows over every field of characteristic zero (and of characteristic p, when p
+-- is prime). The Lean side checks this
 -- (RankCertificate.check in Macaulean.RankCertificate.Basic).
 rankCertificateModulus = 2147483647
 

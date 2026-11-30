@@ -16,5 +16,7 @@ Lean kernel.
   chunked kernel check as Lean source.
 * The `MacauleanMathlib` package (`MacauleanMathlib/` in this repository) proves soundness:
   `RankCertificate.le_rank_of_check` turns `check A m n c = true` into
-  `c.rows.length ≤ rank A` over any field of characteristic zero.
+  `c.rows.length ≤ rank A` over any field of characteristic zero, and
+  `RankCertificate.le_rank_of_check_of_charP` over any field whose characteristic divides the
+  modulus.
 -/

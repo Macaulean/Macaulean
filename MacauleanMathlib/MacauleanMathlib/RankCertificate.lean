@@ -9,11 +9,13 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 
 If `RankCertificate.check A m n c = true` (proved by `decide +kernel`), the `m × n` integer matrix
 `A` has rank at least `c.rows.length` over every field of characteristic zero
-(`RankCertificate.le_rank_of_check`).
+(`RankCertificate.le_rank_of_check`), and over every field whose characteristic divides the
+modulus of the certificate (`RankCertificate.le_rank_of_check_of_charP`).
 
 The certificate gives a matrix `B` with `B · M ≡ 1 (mod p)` for the minor `M = A[rows, cols]`.
-Taking determinants, `det M` is a unit mod `p`, so it is a nonzero integer, and a nonzero
-`k × k` minor forces rank `≥ k`.
+Taking determinants, `det M` is a unit mod `p` (`RankCertificate.exists_isUnit_det_of_check`), so
+it is a nonzero integer, and also nonzero mod every prime dividing `p`; a nonzero `k × k` minor
+forces rank `≥ k`.
 -/
 
 @[expose] public section
@@ -75,17 +77,17 @@ theorem cast_toNat_emod {p : Nat} (hp : p ≠ 0) (a : Int) :
   rw [← Int.cast_natCast, Int.toNat_of_nonneg (Int.emod_nonneg _ (by exact_mod_cast hp)),
     ZMod.intCast_mod]
 
-/-- **Soundness of rank certificates.** If `check A m n c` holds, the `k × k` minor of `A`
-selected by the certificate has nonzero determinant, so `A` has rank `≥ k` over any field of
-characteristic zero, where `k` is the number of rows in the certificate. -/
-theorem le_rank_of_check {K : Type*} [Field K] [CharZero K] {A : Nat → Nat → Int} {m n : Nat}
-    {c : Cert} (h : check A m n c = true) :
-    c.rows.length ≤ ((toMatrix A m n).map (Int.cast : ℤ → K)).rank := by
+/-- **The minor of a passing certificate.** If `check A m n c` holds, the `k × k` minor of `A`
+selected by the certificate has determinant a unit mod `p`, where `k` is the number of rows in the
+certificate and `p ≥ 2` is its modulus. -/
+theorem exists_isUnit_det_of_check {A : Nat → Nat → Int} {m n : Nat} {c : Cert}
+    (h : check A m n c = true) :
+    1 < c.modulus ∧ ∃ (f : Fin c.rows.length → Fin m) (g : Fin c.rows.length → Fin n),
+      IsUnit ((((toMatrix A m n).submatrix f g).det : ℤ) : ZMod c.modulus) := by
   simp only [check, checkShape, Bool.and_eq_true, beq_iff_eq, List.all_eq_true,
     decide_eq_true_eq] at h
   obtain ⟨⟨⟨⟨⟨⟨hp, hcols⟩, hinv⟩, hinvRows⟩, hrows⟩, hcolsLt⟩, hcheck⟩ := h
   set p := c.modulus
-  have : Fact (1 < p) := ⟨hp⟩
   set k := c.rows.length
   -- the row and column selections of the minor
   let f : Fin k → Fin m := fun s => ⟨c.rows[s], hrows _ (List.getElem_mem _)⟩
@@ -113,17 +115,42 @@ theorem le_rank_of_check {K : Type*} [Field K] [CharZero K] {A : Nat → Nat →
       simp [minorCols, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hs,
         List.getElem?_eq_getElem hu, cast_toNat_emod (show p ≠ 0 by omega)]
     · simp [Fin.ext_iff]
-  -- hence `det M` is a unit mod `p`, so it is nonzero
-  have hdetM : M.det ≠ 0 := by
-    intro h0
-    have h3 := congrArg Matrix.det hBM
-    rw [Matrix.det_mul, ← RingHom.map_det, h0, map_zero, mul_zero, Matrix.det_one] at h3
-    exact zero_ne_one h3
-  have hdet : (((toMatrix A m n).map (Int.cast : ℤ → K)).submatrix f g).det ≠ 0 := by
-    rw [show ((toMatrix A m n).map (Int.cast : ℤ → K)).submatrix f g
-        = (Int.castRingHom K).mapMatrix M from rfl, ← RingHom.map_det]
-    simpa using hdetM
-  exact le_rank_of_det_submatrix_ne_zero f g hdet
+  -- taking determinants, `det M` is a unit mod `p`
+  have h3 := congrArg Matrix.det hBM
+  rw [Matrix.det_mul, ← RingHom.map_det, Matrix.det_one] at h3
+  exact ⟨hp, f, g, ⟨_, B.det, by rw [mul_comm]; exact h3, h3⟩, rfl⟩
+
+/-- **Soundness of rank certificates.** If `check A m n c` holds, the `k × k` minor of `A`
+selected by the certificate has nonzero determinant, so `A` has rank at least `k` over any field
+of characteristic zero, where `k` is the number of rows in the certificate. -/
+theorem le_rank_of_check {K : Type*} [Field K] [CharZero K] {A : Nat → Nat → Int} {m n : Nat}
+    {c : Cert} (h : check A m n c = true) :
+    c.rows.length ≤ ((toMatrix A m n).map (Int.cast : ℤ → K)).rank := by
+  obtain ⟨hp, f, g, hu⟩ := exists_isUnit_det_of_check h
+  have : Fact (1 < c.modulus) := ⟨hp⟩
+  -- a unit mod `p` is a nonzero integer
+  have hdetM : ((toMatrix A m n).submatrix f g).det ≠ 0 := by
+    rintro h0
+    rw [h0, Int.cast_zero] at hu
+    exact not_isUnit_zero hu
+  refine le_rank_of_det_submatrix_ne_zero f g ?_
+  rw [show ((toMatrix A m n).map (Int.cast : ℤ → K)).submatrix f g
+      = (Int.castRingHom K).mapMatrix ((toMatrix A m n).submatrix f g) from rfl, ← RingHom.map_det]
+  simpa using hdetM
+
+/-- **Soundness in positive characteristic.** If `check A m n c` holds and the characteristic `q`
+of `K` divides the modulus of the certificate (for instance, `q` is the modulus, a prime), then
+`A` has rank at least `k` over `K` as well: the determinant of the minor is a unit mod `q`. -/
+theorem le_rank_of_check_of_charP {K : Type*} [Field K] {q : ℕ} [CharP K q]
+    {A : Nat → Nat → Int} {m n : Nat} {c : Cert} (h : check A m n c = true)
+    (hq : q ∣ c.modulus) :
+    c.rows.length ≤ ((toMatrix A m n).map (Int.cast : ℤ → K)).rank := by
+  obtain ⟨-, f, g, hu⟩ := exists_isUnit_det_of_check h
+  refine le_rank_of_det_submatrix_ne_zero f g ?_
+  rw [show ((toMatrix A m n).map (Int.cast : ℤ → K)).submatrix f g
+      = (Int.castRingHom K).mapMatrix ((toMatrix A m n).submatrix f g) from rfl, ← RingHom.map_det]
+  have := (hu.map (ZMod.castHom hq K)).ne_zero
+  rwa [map_intCast] at this
 
 /-- A certificate of rank `m` for an `m × n` matrix: the rows of `A` are linearly independent
 over any field of characteristic zero. -/

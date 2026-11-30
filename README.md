@@ -81,4 +81,5 @@ maximal minor that is invertible mod `p = 2³¹ - 1` together with its inverse,
 `RankCertificate.check` verifies it with `decide +kernel`, and
 `RankCertificate.le_rank_of_check` (in the Mathlib-dependent `MacauleanMathlib`
 package) concludes that the matrix has at least that rank over every field of
-characteristic zero. See [rank certificates](docs/rank-certificates.md).
+characteristic zero (and `le_rank_of_check_of_charP` over every field of
+characteristic `p`). See [rank certificates](docs/rank-certificates.md).
