@@ -25,6 +25,10 @@ needs = ["buchbergerSource", "gcdSource"]
 precompileModules = true
 
 [[lean_lib]]
+name = "RankCertificate"
+roots = ["RankCertificate", "RankCertificate.Basic", "RankCertificate.Client"]
+
+[[lean_lib]]
 name = "MRDI"
 roots = ["MRDI", "MRDI.Poly", "MRDI.Uuid"]
 precompileModules = true

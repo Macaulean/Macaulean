@@ -10,7 +10,9 @@ unit mod `p`, hence a nonzero integer, so `A` has rank at least `k` over every f
 characteristic zero.
 
 Macaulay2 computes certificates (the `rankCertificate` method of the Macaulean server; see
-`Macaulean.RankCertificate.Client`). This file contains only the checker, `check`, a plain
+`RankCertificate.Client`). This file is in its own library, `RankCertificate`, which is not
+precompiled and imports nothing, so a project that only checks certificates does not build the
+rest of Macaulean. This file contains only the checker, `check`, a plain
 computable function: `check A m n c = true` is proved by `decide +kernel`, so neither
 Macaulay2 nor its output is trusted. Working mod `p` keeps the entries of `B` small and the
 check in natural-number arithmetic, which the kernel performs with GMP.
@@ -21,7 +23,7 @@ lives in the `MacauleanMathlib` package (the `MacauleanMathlib/` directory of th
 The kernel keeps every intermediate term of a declaration while checking it, so its memory grows
 with the size of the computation. Large certificates are therefore checked in chunks of rows of
 `B`, one declaration per chunk, and the chunks are combined by `checkRows_append` and
-`check_of_checkRows`. `Cert.toLean` (in `Macaulean.RankCertificate.Client`) writes such chunked
+`check_of_checkRows`. `Cert.toLean` (in `RankCertificate.Client`) writes such chunked
 checks.
 -/
 

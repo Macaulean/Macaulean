@@ -1,5 +1,5 @@
 import Macaulean.Macaulay2
-import Macaulean.RankCertificate.Basic
+import RankCertificate.Basic
 import MRDI.Basic
 
 /-!
@@ -84,7 +84,7 @@ check `<name>Check : RankCertificate.check A m n <name>Cert = true`.
 The rows of the inverse are split into chunks `<name>Inv<k>` of about `chunkBudget`
 multiply-adds each, every one checked by `decide +kernel` in its own declaration
 `<name>Check<k>`; `checkRows_append` combines them. The source is meant to be placed in a
-`section` or `namespace` of a file that imports `Macaulean.RankCertificate.Basic` and defines
+`section` or `namespace` of a file that imports `RankCertificate.Basic` and defines
 `A`; it needs `set_option maxRecDepth 100000` for large certificates. -/
 def Cert.toLean (c : Cert) (name A m n : String) (chunkBudget := defaultChunkBudget) :
     String := Id.run do

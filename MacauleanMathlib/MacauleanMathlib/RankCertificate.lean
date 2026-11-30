@@ -1,6 +1,6 @@
 module
 
-public import Macaulean.RankCertificate.Basic
+public import RankCertificate.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 

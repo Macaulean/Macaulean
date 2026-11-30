@@ -1,4 +1,4 @@
-import Macaulean.RankCertificate
+import RankCertificate
 
 open RankCertificate
 

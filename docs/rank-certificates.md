@@ -23,10 +23,13 @@ kernel performs with GMP.
 
 | Module | Needs | Contents |
 |---|---|---|
-| `Macaulean.RankCertificate.Basic` | nothing | `Cert`, the checker `check`, `ofRows`, chunk lemmas |
-| `Macaulean.RankCertificate.Client` | the server | `Macaulay2.rankCertificate`, `Cert.toLean` |
+| `RankCertificate.Basic` | nothing | `Cert`, the checker `check`, `ofRows`, chunk lemmas |
+| `RankCertificate.Client` | the server | `Macaulay2.rankCertificate`, `Cert.toLean` |
 | `MacauleanMathlib.RankCertificate` | Mathlib | soundness: `le_rank_of_check`, `rank_eq_of_check` |
 | `rankCertificate` in `m2/Macaulean.m2` | Macaulay2 | column/row rank profiles mod `2³¹ - 1`, and the inverse |
+
+The modules `RankCertificate.*` form their own library, `RankCertificate`, which is not
+precompiled: importing `RankCertificate.Basic` does not build the rest of Macaulean.
 
 ## Workflow
 
@@ -34,13 +37,13 @@ Certificates are computed once and written to Lean source, so that building a
 project does not need Macaulay2:
 
 ```lean
-import Macaulean.RankCertificate
+import RankCertificate
 
 def main : IO Unit := do
   let m2 ← globalM2Server
   let A : List (List Int) := [[1, 2, 3], [2, 4, 6], [0, 1, -1]]
   let c ← m2.rankCertificate A
-  IO.FS.writeFile "MyCert.lean" <| "import Macaulean.RankCertificate.Basic\n\n" ++
+  IO.FS.writeFile "MyCert.lean" <| "import RankCertificate.Basic\n\n" ++
     s!"def myMatrix : List (List Int) := {A}\n\n" ++
     c.toLean "my" "RankCertificate.ofRows myMatrix" "3" "3"
 ```

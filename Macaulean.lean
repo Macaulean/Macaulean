@@ -3,7 +3,6 @@
 import Macaulean.Basic
 import Macaulean.Macaulay2
 import Macaulean.Factorization
-import Macaulean.RankCertificate
 import Macaulean.IdealMembership
 import Macaulean.Polynomial
 import Macaulean.Interpreter
