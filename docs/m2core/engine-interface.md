@@ -277,8 +277,10 @@ themselves.
     - Four are erased and redefined by Core: `flatten`, `exit`, `numerator`,
       `denominator`.
     - The rest are math functions such as `sin` and `Gamma`. They are
-      registered unprotected so that Core can turn them into methods, and
-      wrapping them breaks `variables.m2`. Found by bisection.
+      registered unprotected, and `m2/typicalvalues.m2` replaces them with
+      methods via `globalAssign(baseName k, …)`. A wrapper closure has no base
+      name, so the load fails with "baseName: no base name available". The list
+      was found by bisection.
   - `openOut` appears in the counts only because the tracer itself uses it.
 - **`scripts/m2core/dump_globals.m2`** → `data/nocore-globals-M2-<ver>.tsv`:
   name, class of value, and protection, for every symbol in the no-core global
