@@ -29,6 +29,13 @@ name = "MRDI"
 roots = ["MRDI", "MRDI.Poly", "MRDI.Uuid"]
 precompileModules = true
 
+# M2Core lives in Macaulean/M2Core/ but its modules are `M2Core.*`, so that the
+# `Macaulean` library, which owns every `Macaulean.*` module, does not claim them.
+[[lean_lib]]
+name = "M2Core"
+srcDir = "Macaulean"
+roots = ["M2Core"]
+
 [[lean_lib]]
 name = "MacauleanTest"
 needs = ["intentWidgetTest"]
@@ -36,3 +43,8 @@ needs = ["intentWidgetTest"]
 [[lean_exe]]
 name = "macaulean"
 root = "Main"
+
+[[lean_exe]]
+name = "m2core-parse"
+srcDir = "Macaulean"
+root = "M2Core.ParseMain"
