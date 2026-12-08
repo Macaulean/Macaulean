@@ -576,17 +576,24 @@ def expected_of_block(block):
 
 # Known differences of 1.25.11, the installed oracle, from 1.26.06: it has no
 # `try … except`, `trap`, `finish` or `·=`, and its `~` is a postfix operator.
-SKEW = re.compile(r"\b(except|trap|finish)\b|·=|(?<![\^_])~(?!=)")
+SKEW = re.compile(r"\b(except|trap|finish)\b|[·⊠⧢]=|(?<![\^_])~(?!=)")
 
 
 def judge(src, exp, kind, text):
-    """The outcome of one case, and what to show if it is a mismatch."""
+    """The outcome of one case, and what to show if it is a mismatch. A mismatch
+    in a source using a feature that differs between the versions is only
+    counted as such."""
+    outcome, detail = judge_exactly(exp, kind, text)
+    if detail and SKEW.search(src):
+        return "differs, source uses a version-skewed feature", None
+    return outcome, detail
+
+
+def judge_exactly(exp, kind, text):
     if kind == "lost":
         return "lost", ("no answer from M2", "")
     if isinstance(exp, str) and exp == "multi":
         return "skipped: several statements", None
-    if SKEW.search(src):
-        return "skipped: known version skew", None
     if exp is None:
         if kind == "reject":
             return "both reject", None
