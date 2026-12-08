@@ -406,6 +406,14 @@ def m2_messages(path):
     return sorted(set(out))
 
 
+def unfiltered_messages(m2_src):
+    """The messages of `d/binding.d` that `FRONT_END_MESSAGES` would drop."""
+    code = "\n".join(line for line in (m2_src / "d" / "binding.d").read_text().split("\n")
+                     if not line.strip().startswith("--"))
+    call = r'(?:makeErrorTree|printErrorMessage|printWarningMessage)\(\s*[^,()]+,\s*"([^"]*)"'
+    return sorted({m for m in re.findall(call, code) if not FRONT_END_MESSAGES.match(m)})
+
+
 def compare_errors(verbose):
     """Compare the error and warning messages and their positions."""
     counts = {"same": 0, "different": 0, "skew": 0}
@@ -577,6 +585,8 @@ def main():
     failed = False
     for name in args.sets.split(","):
         if name == "errors":
+            if missing := unfiltered_messages(src):
+                sys.exit(f"FRONT_END_MESSAGES does not cover {missing}")
             counts, report = compare_errors(args.verbose)
             print(f"errors: {len(ERROR_CASES)} sources: "
                   + ", ".join(f"{v} {k}" for k, v in counts.items() if v))
