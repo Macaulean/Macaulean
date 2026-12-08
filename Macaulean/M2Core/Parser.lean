@@ -34,9 +34,6 @@ private def syntaxError {α} (pos : Pos) (message : String) : ParseM α :=
 
 def Token.isNewline (t : Token) : Bool := t.kind == .word && t.text == newlineName
 
-/-- Whether a token is the given operator or keyword word (never a literal). -/
-def Token.is (t : Token) (name : String) : Bool := t.kind == .word && t.text == name
-
 private def resolve : Synonyms → Token → Token
   | [], t => t
   | (name, info) :: rest, t => if t.is name then { t with info } else resolve rest t

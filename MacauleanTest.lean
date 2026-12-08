@@ -62,3 +62,4 @@ import MacauleanTest.ReductionFoundations
 import MacauleanTest.ReductionRepresentation
 import MacauleanTest.ReductionIrreducibility
 import MacauleanTest.M2Core.Parse
+import MacauleanTest.M2Core.Bind

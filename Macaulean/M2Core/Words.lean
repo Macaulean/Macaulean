@@ -277,9 +277,12 @@ abbrev Synonyms := List (String × WordInfo)
 /-- The synonyms of keywords that `m2/exports.m2` exports. They are in force for
 every file read after Core has loaded (packages, tests, user input), but not for
 the files of Core itself that precede `exports.m2`. -/
-def coreSynonyms : Synonyms :=
+def coreSynonymNames : List (String × String) :=
   [("threadVariable", "threadLocal"), ("⊗", "**"), ("←", "<-"), ("→", "->"), ("⇒", "=>"),
    ("≠", "!="), ("⊕", "++"), ("≪", "<<"), ("≫", ">>"), ("∧", "and"), ("∨", "or"),
-   ("≤", "<="), ("≥", ">="), ("⊢", "|-")].map fun (alias_, target) => (alias_, wordInfo target)
+   ("≤", "<="), ("≥", ">="), ("⊢", "|-")]
+
+def coreSynonyms : Synonyms :=
+  coreSynonymNames.map fun (alias_, target) => (alias_, wordInfo target)
 
 end M2Core

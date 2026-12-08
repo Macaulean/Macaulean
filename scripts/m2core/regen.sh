@@ -31,3 +31,5 @@ fi
 python3 -I "$here/scrape_d.py" --m2 "$src" --out "$root/docs/m2core" \
   --trace "$trace" --trace-excluded "$data/startup-trace-excluded.txt" \
   --globals "$globals" --binary-version "$ver"
+# the boot dictionary of the binder, Macaulean/M2Core/BootNames.lean
+python3 -I "$here/gen_boot.py" "$src"

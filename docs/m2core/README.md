@@ -22,6 +22,12 @@ This directory holds the **prep work** done before implementation.
 | [pure-loading.md](pure-loading.md) | 2 | how file and package loading works, measured, and the pure-mode design (`World`, `PureWorld` VFS, virtual layout, images, startup snapshots) |
 | [harness.md](harness.md) | 3 | corpora, load and parse metrics, report format, regression rule, oracles, differential-testing protocol |
 
+The boot dictionary, `Macaulean/M2Core/BootNames.lean`, is generated too. It
+holds the symbols that exist before `startup.m2` runs: keywords and operators,
+the D layer's symbols without a value, and every `setup*` registration. Names
+that `startup.m2` defines are left for running it. `gen_boot.py --check` lists
+the differences from the `--no-core` dump of the installed binary.
+
 Generated data (regenerate with `scripts/m2core/regen.sh <M2>/M2/Macaulay2 [--measure]`):
 
 | file | from |

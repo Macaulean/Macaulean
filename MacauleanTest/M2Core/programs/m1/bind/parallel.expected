@@ -1,0 +1,5 @@
+(parallel-assign = ((global-fetch a) (global-fetch b)) (sequence 1 2))
+(global-assign f (function restargs: false numparms: 0 framesize: 5 (semi (parallel-assign := ((local-fetch 0 0) (local-fetch 1 0)) (sequence 1 2)) (parallel-assign = ((local-fetch 0 0) (global-fetch d)) (sequence (local-fetch 1 0) (local-fetch 0 0))) (parallel-assign := ((local-fetch 2 0)) 1) (parallel-assign := ((local-fetch 3 0) (local-fetch 4 0)) 2) (sequence (local-fetch 2 0) (local-fetch 3 0) (local-fetch 4 0)))))
+  frame a c e g h
+(global-assign k (function restargs: true numparms: 1 framesize: 2 (semi (parallel-assign := ((2-OP # (local-fetch 0 0) 0) (2-OP . (local-fetch 0 0) (global y)) (sequence (global-fetch p) (global-fetch q))) (local-fetch 0 0)) (parallel-assign := ((null) (local-fetch 1 0)) (local-fetch 0 0)) (parallel-assign = ((global-fetch a) (null) (global-fetch s)) (local-fetch 0 0)) (parallel-assign = () (local-fetch 0 0)) (sequence (local-fetch 1 0) (global-fetch s)))))
+  frame x r

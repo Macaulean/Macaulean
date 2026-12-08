@@ -26,7 +26,9 @@ def main():
     for report in reports:
         for f in report["files"]:
             err = f.get("first_error")
-            if not err:
+            # bind errors are checked by diff_binding.py: M2 would have to
+            # evaluate the earlier statements to reach them
+            if not err or err.get("class") == "bind":
                 continue
             data = open(os.path.join(args.m2_src, f["path"]), "rb").read()
             lines = data.split(b"\n")

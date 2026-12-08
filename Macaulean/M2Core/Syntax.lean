@@ -65,6 +65,29 @@ inductive TokenKind where
   | word | int | real | string
   deriving Repr, BEq, DecidableEq, Inhabited
 
+/-- The facts about a symbol that never change (`Symbol` in `d/parse.d`). The
+mutable ones (protection, lookup flag) live in the dictionary state under `id`. -/
+structure SymRef where
+  id : Nat
+  /-- the name the symbol was created with; a synonym keeps it -/
+  name : String
+  /-- 0 for global and thread-local symbols -/
+  frameID : Nat
+  /-- the slot in the frame -/
+  index : Nat
+  thread : Bool := false
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+/-- What the binder records on a token (`Token.dictionary` and `Token.entry`;
+for the keyword of a scope construct, the dictionary of the new scope, which `d/`
+keeps in the tree node). -/
+structure Annot where
+  sym : Option SymRef := none
+  /-- the dictionary in which the lookup started -/
+  dict : Nat := 0
+  newDict : Option Nat := none
+  deriving Repr, BEq, Inhabited
+
 /-- A token. For a string literal `text` is the quoted source form, escapes not
 yet processed; `///` strings are rewritten to that form, as `d/lex.d` does. -/
 structure Token where
@@ -75,7 +98,12 @@ structure Token where
   stop : Pos
   /-- whether newlines were skipped just before the token -/
   followsNewline : Bool := false
+  /-- filled in by the binder -/
+  ann : Option Annot := none
   deriving Repr, BEq, Inhabited
+
+/-- Whether a token is the given operator or keyword word (never a literal). -/
+def Token.is (t : Token) (name : String) : Bool := t.kind == .word && t.text == name
 
 def Token.span (t : Token) : Span := ⟨t.pos, t.stop, t.pos⟩
 
@@ -116,43 +144,51 @@ inductive ParseTree where
 namespace ParseTree
 
 /-- Combine positions as `combinePositionL` does: the focus is the left one. -/
-private def spanL (l r : Span) : Span := ⟨l.start, r.stop, l.focus⟩
+def _root_.M2Core.Span.left (l r : Span) : Span := ⟨l.start, r.stop, l.focus⟩
 
-/-- `treePosition` of `d/parser.d`. -/
+/-- `combinePositionM`, for juxtaposition. -/
+def _root_.M2Core.Span.middle (l r : Span) : Span := ⟨l.start, r.stop, l.stop⟩
+
+/-- `combinePositionC`, for an infix operator. -/
+def _root_.M2Core.Span.center (l : Span) (o : Token) (r : Span) : Span := ⟨l.start, r.stop, o.pos⟩
+
+/-- `combinePositionR`, for a postfix operator. -/
+def _root_.M2Core.Span.right (l : Span) (o : Token) : Span := ⟨l.start, o.stop, o.pos⟩
+
+/-- `treePosition` of `d/parser.d`. It walks the whole tree, so a recursion over a
+tree should combine the spans of its children instead of calling this. -/
 def span : ParseTree → Span
   | .token t => t.span
-  | .parentheses l _ r => spanL l.span r.span
-  | .emptyParentheses l r => spanL l.span r.span
-  | .adjacent a b =>
-    let l := a.span; let r := b.span
-    ⟨l.start, r.stop, l.stop⟩                       -- combinePositionM
-  | .arrow a _ b => spanL a.span b.span
-  | .quote o r | .globalQuote o r | .threadQuote o r | .localQuote o r => spanL o.span r.span
-  | .unary o r => spanL o.span r.span
-  | .binary a o b => ⟨a.span.start, b.span.stop, o.pos⟩   -- combinePositionC
-  | .postfix a o => ⟨a.span.start, o.stop, o.pos⟩          -- combinePositionR
-  | .ifThen k _ t => spanL k.span t.span
-  | .ifThenElse k _ _ e => spanL k.span e.span
-  | .try_ k p => spanL k.span p.span
-  | .tryThen k _ s => spanL k.span s.span
-  | .tryThenElse k _ _ a => spanL k.span a.span
-  | .tryElse k _ a => spanL k.span a.span
-  | .tryDo k _ _ d => spanL k.span d.span
-  | .tryThenDo k _ _ _ d => spanL k.span d.span
-  | .catch_ k p => spanL k.span p.span
-  | .whileDo k _ d => spanL k.span d.span
-  | .whileList k _ l => spanL k.span l.span
-  | .whileListDo k _ _ d => spanL k.span d.span
+  | .parentheses l _ r => Span.left l.span r.span
+  | .emptyParentheses l r => Span.left l.span r.span
+  | .adjacent a b => .middle a.span b.span
+  | .arrow a _ b => Span.left a.span b.span
+  | .quote o r | .globalQuote o r | .threadQuote o r | .localQuote o r => Span.left o.span r.span
+  | .unary o r => Span.left o.span r.span
+  | .binary a o b => .center a.span o b.span
+  | .postfix a o => .right a.span o
+  | .ifThen k _ t => Span.left k.span t.span
+  | .ifThenElse k _ _ e => Span.left k.span e.span
+  | .try_ k p => Span.left k.span p.span
+  | .tryThen k _ s => Span.left k.span s.span
+  | .tryThenElse k _ _ a => Span.left k.span a.span
+  | .tryElse k _ a => Span.left k.span a.span
+  | .tryDo k _ _ d => Span.left k.span d.span
+  | .tryThenDo k _ _ _ d => Span.left k.span d.span
+  | .catch_ k p => Span.left k.span p.span
+  | .whileDo k _ d => Span.left k.span d.span
+  | .whileList k _ l => Span.left k.span l.span
+  | .whileListDo k _ _ d => Span.left k.span d.span
   | .for_ k v _ _ _ _ l d =>
     match d, l with
-    | some d, _ => spanL k.span d.span
-    | none, some l => spanL k.span l.span
-    | none, none => spanL k.span v.span             -- the parser never builds this
+    | some d, _ => Span.left k.span d.span
+    | none, some l => Span.left k.span l.span
+    | none, none => Span.left k.span v.span             -- the parser never builds this
   | .new_ k c p i =>
     match i, p with
-    | some i, _ => spanL k.span i.span
-    | none, some p => spanL k.span p.span
-    | none, none => spanL k.span c.span
+    | some i, _ => Span.left k.span i.span
+    | none, some p => Span.left k.span p.span
+    | none, none => Span.left k.span c.span
   | .dummy p => ⟨p, p, p⟩
 
 /-- The position `d/` reports errors at. -/
@@ -163,12 +199,13 @@ end ParseTree
 /-- Where a front-end error came from. `fuel` is an internal error: it means the
 parser's own recursion bound was too small, never that the input is wrong. -/
 inductive ErrorClass where
-  | lex | syntax_ | fuel
+  | lex | syntax_ | bind | fuel
   deriving Repr, BEq, DecidableEq, Inhabited
 
 def ErrorClass.name : ErrorClass → String
   | .lex => "lex"
   | .syntax_ => "parse"
+  | .bind => "bind"
   | .fuel => "fuel"
 
 structure ParseError where

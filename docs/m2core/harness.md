@@ -64,6 +64,15 @@ Two things follow `readeval4` and the loading order:
   which then parse like them. P-core is read without these synonyms, all other
   corpora with them.
 
+`m2core-parse` also binds every statement (scoping and conversion to `Code`,
+without evaluating it), in a fresh boot dictionary with a file scope per file.
+A file is `ok` when it parses and binds; the error class says which step failed
+(`parse` or `lexical` against `bind`). `--parse-only` skips binding, and `--code` prints
+the bound code with its frames.
+
+Because nothing is evaluated, changes that a file makes to `dictionaryPath`, to
+dictionaries or to synonyms do not affect how its later statements are bound.
+
 ### 3.2 Load metric (L-*)
 
 The harness runs the startup with the reference or fast instance and a
@@ -156,6 +165,7 @@ lake exe m2core-parse --corpus all --write-baseline docs/m2core/baselines
 python3 scripts/m2core/diff_grouping.py      # grouping and acceptance against M2
 lake exe m2core-parse --corpus all --json r.json &&
   python3 scripts/m2core/check_parse_errors.py r.json <M2>/M2/Macaulay2
+python3 scripts/m2core/diff_binding.py       # scoping, slots, code, bind errors against M2
 ```
 
 ## 5. Regression rule
@@ -219,5 +229,6 @@ checks).
 | `scripts/m2core/fs_manifest.py` | done: file and process trace of real startup and package loads |
 | `m2core-parse`, baselines in `baselines/P-*.json` | done |
 | `scripts/m2core/diff_grouping.py`, `check_parse_errors.py` | done: parser against real M2 (grouping, acceptance, error positions) |
+| `scripts/m2core/diff_binding.py`, `gen_boot.py` | done: binder against real M2; generator of the boot dictionary |
 | `m2core-load` | to do (Subproject B) |
 | snippet corpora S-lang / S-math | to do (Subproject G); seed from the spec's ✔ examples |

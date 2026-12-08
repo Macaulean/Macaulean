@@ -55,7 +55,9 @@ private def strayByte (b : UInt8) : Char := Char.ofNat (0xF700 + b.toNat)
 
 private def isCont (b : UInt8) : Bool := 0x80 ≤ b && b < 0xC0
 
-/-- The character starting with byte `b`, and how many bytes of `rest` it uses. -/
+/-- The character starting with byte `b`, and how many bytes of `rest` it uses.
+The characters standing for stray bytes are not decoded: their encodings are
+kept as three stray bytes, so that `bytesOfText` is an inverse. -/
 private def decodeOne (b : UInt8) (rest : List UInt8) : Char × Nat :=
   let stray := (strayByte b, 0)
   if b < 0x80 then (Char.ofNat b.toNat, 0)
@@ -68,7 +70,8 @@ private def decodeOne (b : UInt8) (rest : List UInt8) : Char × Nat :=
     match rest with
     | b1 :: b2 :: _ =>
       let n := (b.toNat - 0xE0) * 4096 + (b1.toNat - 0x80) * 64 + (b2.toNat - 0x80)
-      if isCont b1 && isCont b2 && 0x800 ≤ n && (n < 0xD800 || 0xE000 ≤ n) then (Char.ofNat n, 2)
+      if isCont b1 && isCont b2 && 0x800 ≤ n && (n < 0xD800 || 0xE000 ≤ n)
+          && !(0xF700 ≤ n && n < 0xF800) then (Char.ofNat n, 2)
       else stray
     | _ => stray
   else if 0xF0 ≤ b && b < 0xF5 then
@@ -92,6 +95,23 @@ private def decodeUTF8 : List UInt8 → Nat → List Char → List Char
 /-- Token text from bytes. A byte outside valid UTF-8 becomes the private-use
 character `U+F700 + byte`, so nothing is lost. -/
 def textOfBytes (bs : List UInt8) : String := String.ofList (decodeUTF8 bs 0 [])
+
+/-- The UTF-8 encoding of a code point below `0x200000` (`utf8` in
+`d/parser.d`). -/
+def utf8Bytes (n : Nat) : List UInt8 :=
+  let cont (k : Nat) : UInt8 := UInt8.ofNat (0x80 + k % 64)
+  if n < 0x80 then [UInt8.ofNat n]
+  else if n < 0x800 then [UInt8.ofNat (0xC0 + n / 64), cont n]
+  else if n < 0x10000 then [UInt8.ofNat (0xE0 + n / 4096), cont (n / 64), cont n]
+  else if n < 0x200000 then
+    [UInt8.ofNat (0xF0 + n / 262144), cont (n / 4096), cont (n / 64), cont n]
+  else []
+
+/-- The source bytes of a token text: the inverse of `textOfBytes`. -/
+def bytesOfText (s : String) : List UInt8 :=
+  s.toList.flatMap fun c =>
+    let n := c.toNat
+    if 0xF700 ≤ n && n < 0xF800 then [UInt8.ofNat (n - 0xF700)] else utf8Bytes n
 
 /-! ## The input cursor (`PosFile`, `d/stdiop.d`) -/
 

@@ -4,7 +4,9 @@ import M2Core
 /-!
 # `m2core-parse`
 
-Parse Macaulay2 files or whole corpora and report, per `docs/m2core/harness.md`.
+Parse and bind Macaulay2 files or whole corpora and report, per
+`docs/m2core/harness.md`. Every file is bound against a fresh boot dictionary in
+its own file scope; nothing is evaluated.
 -/
 
 open Lean (Json)
@@ -15,23 +17,44 @@ namespace M2Core.ParseTool
 structure FileResult where
   path : String
   lines : Nat
+  /-- statements parsed and bound -/
   statementsOk : Nat
   stoppedAtEnd : Bool
+  /-- the first error; `cls` tells a parse error from a bind error -/
   error : Option ParseError
   errorStatement : Option Pos
 
 def FileResult.ok (r : FileResult) : Bool := r.error.isNone
 
-def parseFile (synonyms : Synonyms) (stopAtEnd : Bool) (root : System.FilePath)
-    (path : String) :
+def FileResult.bindFailed (r : FileResult) : Bool := r.error.any (·.cls == .bind)
+
+/-- How the files of a corpus are read: the synonyms of the parser and the
+dictionaries of the binder. -/
+structure Setup where
+  synonyms : Synonyms
+  dicts : DictState
+  parseOnly : Bool := false
+
+def Setup.make (preCore parseOnly : Bool) : Setup :=
+  if preCore then { synonyms := [], dicts := .boot, parseOnly }
+  else { synonyms := coreSynonyms, dicts := .bootWithCoreSynonyms, parseOnly }
+
+def parseFile (setup : Setup) (stopAtEnd : Bool) (root : System.FilePath) (path : String) :
     IO FileResult := do
   let bytes ← IO.FS.readBinFile (root / path)
   let list := bytes.data.toList
   let lines := list.foldl (fun n b => if b == '\n'.toUInt8 then n + 1 else n) 0
-  let result := parseUnit ((Reader.ofBytes list).withSynonyms synonyms) stopAtEnd
-  return { path, lines, statementsOk := result.statements.length
-           stoppedAtEnd := result.stoppedAtEnd, error := result.error
-           errorStatement := result.errorStatement }
+  let reader := (Reader.ofBytes list).withSynonyms setup.synonyms
+  if setup.parseOnly then
+    let result := parseUnit reader stopAtEnd
+    return { path, lines, statementsOk := result.statements.length
+             stoppedAtEnd := result.stoppedAtEnd, error := result.error
+             errorStatement := result.errorStatement }
+  else
+    let result := bindUnit setup.dicts path reader stopAtEnd
+    return { path, lines, statementsOk := result.statements.length
+             stoppedAtEnd := result.stoppedAtEnd, error := result.error
+             errorStatement := result.errorStatement }
 
 /-! ## Corpora (`harness.md` §2) -/
 
@@ -60,8 +83,7 @@ def corpusFiles (root : System.FilePath) (corpus : String) : IO (Array String) :
 
 /-- The files of `P-core` are read while Core is loading, before `exports.m2`
 makes the synonyms; everything else is read afterwards. -/
-def corpusSynonyms (corpus : String) : Synonyms :=
-  if corpus == "P-core" then [] else coreSynonyms
+def corpusPreCore (corpus : String) : Bool := corpus == "P-core"
 
 /-! ## Reports (`harness.md` §4, §5) -/
 
@@ -96,12 +118,16 @@ private def summaryJson (r : Report) : List (String × Json) :=
   [("files_total", (r.files.size : Json)), ("files_ok", (r.filesOk : Json)),
    ("statements_ok", (r.statementsOk : Json))]
 
+def bindFailures (r : Report) : Nat := (r.files.filter (·.bindFailed)).size
+
 def toJson (r : Report) (m2coreCommit m2Commit : String) : Json :=
   Json.mkObj
     [("m2core_commit", (m2coreCommit : Json)), ("m2_source_commit", (m2Commit : Json)),
      ("scenario", (r.scenario : Json)),
      ("summary", Json.mkObj (summaryJson r ++
-        [("lines", (r.lines : Json)), ("milliseconds", (r.milliseconds : Json))])),
+        [("lines", (r.lines : Json)), ("milliseconds", (r.milliseconds : Json)),
+         ("files_with_parse_error", ((r.files.size - r.filesOk - r.bindFailures : Nat) : Json)),
+         ("files_with_bind_error", (r.bindFailures : Json))])),
      ("files", Json.arr (r.files.map fileJson))]
 
 /-- The committed form: summary and per-file counts, one file per line. -/
@@ -132,7 +158,7 @@ def compareBaseline (r : Report) (baseline : Json) : Except String (List String 
     | none => regressions := s!"{path}: in the baseline but not found" :: regressions
     | some f =>
       if ok && !f.ok then
-        regressions := s!"{path}: no longer parses" :: regressions
+        regressions := s!"{path}: no longer parses and binds" :: regressions
       else if f.statementsOk < count then
         regressions := s!"{path}: statements_ok {count} -> {f.statementsOk}" :: regressions
       else if (f.ok && !ok) || f.statementsOk > count then
@@ -155,10 +181,12 @@ structure Options where
   dump : Option String := none
   preCore : Bool := false
   pastEnd : Bool := false
+  code : Bool := false
+  parseOnly : Bool := false
 
 def usage : String :=
 "usage: m2core-parse [options] [file ...]
-  --corpus P-core|P-pkg|P-tests|all   parse a corpus (repeatable)
+  --corpus P-core|P-pkg|P-tests|all   parse and bind a corpus (repeatable)
   --m2-src DIR          Macaulay2 source folder (or M2CORE_M2_SRC;
                         default ../M2/M2/Macaulay2 next to the repository)
   --json OUT            write the report as JSON
@@ -170,10 +198,14 @@ def usage : String :=
                         parser; M2 does not read that text, so no baselines)
   --pre-core            single files and expressions: read without the synonyms
                         that Core exports (corpora decide this themselves)
+  --parse-only          do not bind (no baselines)
   --tree                print the parse trees of the given files
-  --expr SOURCE         print the parse trees of SOURCE
-  --batch FILE          FILE holds NUL-separated sources; print each one's trees,
-                        followed by a line holding only %%
+  --code                print the bound code and frames, of the given files or
+                        of --expr and --batch sources
+  --expr SOURCE         print the parse trees (with --code, the code) of SOURCE
+  --batch FILE          FILE holds NUL-separated sources; print each one's trees
+                        (or code), followed by a line holding only %%; with
+                        --code, global symbols carry over between sources
   --dump OUT            one JSON line per statement of the files and corpora,
                         with its file, source range and tree"
 
@@ -187,6 +219,8 @@ private def parseArgs : List String → Options → Except String Options
   | "--baseline" :: v :: r, o => parseArgs r { o with baseline := some v }
   | "--write-baseline" :: v :: r, o => parseArgs r { o with writeBaseline := some v }
   | "--tree" :: r, o => parseArgs r { o with tree := true }
+  | "--code" :: r, o => parseArgs r { o with code := true }
+  | "--parse-only" :: r, o => parseArgs r { o with parseOnly := true }
   | "--expr" :: v :: r, o => parseArgs r { o with exprs := o.exprs ++ [v] }
   | "--batch" :: v :: r, o => parseArgs r { o with batch := some v }
   | "--past-end" :: r, o => parseArgs r { o with pastEnd := true }
@@ -228,17 +262,17 @@ private def runCorpus (o : Options) (root : System.FilePath) (scenario : String)
     (paths : Array String) : IO Report := do
   let start ← IO.monoMsNow
   let mut files := #[]
+  let preCore := if scenario == "files" then o.preCore else corpusPreCore scenario
+  let setup := Setup.make preCore o.parseOnly
   for path in paths do
-    let synonyms :=
-      if scenario == "files" then (if o.preCore then [] else coreSynonyms)
-      else corpusSynonyms scenario
-    files := files.push (← parseFile synonyms (!o.pastEnd) root path)
+    files := files.push (← parseFile setup (!o.pastEnd) root path)
   let report : Report := { scenario, files, milliseconds := (← IO.monoMsNow) - start }
   unless o.quiet do
     for f in report.files do
       unless f.ok do IO.println (describe f)
-  IO.println s!"{scenario}: {report.filesOk}/{report.files.size} files ok, \
-    {report.statementsOk} statements, {report.lines} lines, \
+  IO.println s!"{scenario}: {report.filesOk}/{report.files.size} files ok \
+    ({report.files.size - report.filesOk - report.bindFailures} parse errors, \
+    {report.bindFailures} bind errors), {report.statementsOk} statements, {report.lines} lines, \
     {report.milliseconds} ms"
   if report.files.any (fun f => f.error.any (·.cls == .fuel)) then
     throw <| IO.userError "internal error: the front end ran out of fuel"
@@ -256,6 +290,10 @@ private def dumpStatements (out : IO.FS.Stream) (synonyms : Synonyms) (root : Sy
        ("stop", Json.arr #[(span.stop.line : Json), (span.stop.col : Json)]),
        ("tree", (s.tree.toSExpr : Json))]).compress
 
+/-- Print token text as the bytes it stands for: string literals are bytes. -/
+private def emit (text : String) : IO Unit := do
+  (← IO.getStdout).write ⟨(bytesOfText text).toArray⟩
+
 def run (args : List String) : IO UInt32 := do
   let o ← match parseArgs args {} with
     | .ok o => pure o
@@ -263,33 +301,50 @@ def run (args : List String) : IO UInt32 := do
       IO.eprintln e
       IO.eprintln usage
       return 2
-  let synonyms : Synonyms := if o.preCore then [] else coreSynonyms
+  let setup := Setup.make o.preCore o.parseOnly
+  let synonyms := setup.synonyms
+  -- the output for one source, and whether it has an error
+  let show_ (name : String) (bytes : List UInt8) : String × Bool :=
+    let reader := (Reader.ofBytes bytes).withSynonyms synonyms
+    if o.code then
+      let r := bindUnit setup.dicts name reader
+      (r.render, r.error.isSome)
+    else
+      let r := parseUnit reader
+      (r.render, r.error.isSome)
   if let some file := o.batch then
     let text ← IO.FS.readFile file
+    -- like `value` in one M2 session: each source gets its own file scope, and
+    -- the globals it creates stay for the later ones
+    let mut dicts := setup.dicts
     for source in text.splitOn "\x00" do
-      IO.print (parseSource source synonyms).render
+      let reader := (Reader.ofString source).withSynonyms synonyms
+      if o.code then
+        let r := bindUnit dicts "string" reader
+        dicts := r.dicts
+        emit r.render
+      else emit (parseUnit reader).render
       IO.println "%%"
     return 0
   if !o.exprs.isEmpty then
     let mut failed := false
     for e in o.exprs do
-      let r := parseSource e synonyms
-      IO.print r.render
-      failed := failed || r.error.isSome
+      let (text, error) := show_ "string" e.toUTF8.data.toList
+      emit text
+      failed := failed || error
     return if failed then 1 else 0
-  if o.tree then
+  if o.tree || o.code then
     let mut failed := false
     for f in o.files do
-      let bytes := (← IO.FS.readBinFile f).data.toList
-      let r := parseUnit ((Reader.ofBytes bytes).withSynonyms synonyms)
-      IO.print r.render
-      failed := failed || r.error.isSome
+      let (text, error) := show_ f (← IO.FS.readBinFile f).data.toList
+      emit text
+      failed := failed || error
     return if failed then 1 else 0
   if o.corpora.isEmpty && o.files.isEmpty then
     IO.eprintln usage
     return 2
-  if o.pastEnd && (o.baseline.isSome || o.writeBaseline.isSome) then
-    IO.eprintln "--past-end cannot be used with baselines"
+  if (o.pastEnd || o.parseOnly) && (o.baseline.isSome || o.writeBaseline.isSome) then
+    IO.eprintln "--past-end and --parse-only cannot be used with baselines"
     return 2
   if let some out := o.dump then
     let handle ← IO.FS.Handle.mk out .write
@@ -300,7 +355,7 @@ def run (args : List String) : IO UInt32 := do
     let root ← findM2Src o
     for c in o.corpora do
       for path in (← corpusFiles root c) do
-        dumpStatements stream (corpusSynonyms c) root path
+        dumpStatements stream (Setup.make (corpusPreCore c) true).synonyms root path
     return 0
   let mut reports : Array Report := #[]
   let mut m2Commit := "unknown"

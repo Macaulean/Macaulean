@@ -1,0 +1,2 @@
+(global-fetch x) ;
+bind error 1:15: symbol already present, but not thread local

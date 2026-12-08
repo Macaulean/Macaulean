@@ -1,0 +1,4 @@
+file frame u u
+  warning 1:9: local declaration of u shields variable with same name
+bind error 1:19: expected a symbol to left of '='
+bind error 1:28: duplicate symbol in parameter list: v

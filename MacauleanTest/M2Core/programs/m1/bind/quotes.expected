@@ -1,0 +1,14 @@
+(local-assign 0 0 1)
+(global-assign f (function restargs: false numparms: 0 framesize: 1 (sequence (local a nestingDepth: 1) (global a) (global b) (local c nestingDepth: 0) (local c nestingDepth: 0) (local-fetch 0 0) (local c nestingDepth: 0))))
+  frame c
+(global-assign g (function restargs: false numparms: 0 framesize: 1 (semi (local-assign 0 0 1) (function restargs: false numparms: 0 framesize: 1 (sequence (local x nestingDepth: 1) (local x nestingDepth: 0) (local-fetch 0 0))))))
+  frame x
+  frame x
+(global-assign h (function restargs: false numparms: 0 framesize: 0 (semi (thread t) (global-assign t 1) (sequence (thread-fetch t) (thread t)))))
+  frame
+(global if)
+(global (*))
+(local a nestingDepth: 0)
+(local d nestingDepth: 0)
+(local-fetch 1 0)
+file frame a d

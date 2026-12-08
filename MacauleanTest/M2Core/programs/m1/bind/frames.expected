@@ -1,0 +1,12 @@
+(function restargs: true numparms: 1 framesize: 1 (function restargs: false numparms: 0 framesize: 0 (function restargs: false numparms: 0 framesize: 0 (local-fetch 0 0))))
+  frame x
+  frame
+  frame
+(function restargs: true numparms: 1 framesize: 1 (function restargs: false numparms: 0 framesize: 1 (semi (local-assign 0 0 1) (function restargs: false numparms: 0 framesize: 0 (sequence (local-fetch 0 1) (local-fetch 0 0))))))
+  frame x
+  frame y
+  frame
+(function restargs: true numparms: 1 framesize: 1 (function restargs: false numparms: 0 framesize: 1 (semi (function restargs: false numparms: 0 framesize: 0 (local-fetch 0 1)) (local-assign 0 0 1))))
+  frame x
+  frame z
+  frame

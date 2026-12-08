@@ -1,0 +1,13 @@
+(function restargs: true numparms: 1 framesize: 1 (local-fetch 0 0))
+  frame x
+(function restargs: false numparms: 1 framesize: 1 (local-fetch 0 0))
+  frame x
+(function restargs: false numparms: 2 framesize: 2 (sequence (local-fetch 1 0) (local-fetch 0 0)))
+  frame x y
+(function restargs: false numparms: 0 framesize: 0 1)
+  frame
+(function restargs: false numparms: 2 framesize: 2 (sequence (local-fetch 0 0) (local-fetch 1 0)))
+  frame x y
+(function restargs: false numparms: 2 framesize: 3 (semi (local-assign 2 0 (local-fetch 1 0)) (local-fetch 2 0)))
+  frame x y x
+  warning 6:11: local declaration of x shields variable with same name
