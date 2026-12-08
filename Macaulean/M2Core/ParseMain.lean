@@ -22,12 +22,13 @@ structure FileResult where
 
 def FileResult.ok (r : FileResult) : Bool := r.error.isNone
 
-def parseFile (synonyms : Synonyms) (root : System.FilePath) (path : String) :
+def parseFile (synonyms : Synonyms) (stopAtEnd : Bool) (root : System.FilePath)
+    (path : String) :
     IO FileResult := do
   let bytes ← IO.FS.readBinFile (root / path)
   let list := bytes.data.toList
   let lines := list.foldl (fun n b => if b == '\n'.toUInt8 then n + 1 else n) 0
-  let result := parseUnit ((Reader.ofBytes list).withSynonyms synonyms)
+  let result := parseUnit ((Reader.ofBytes list).withSynonyms synonyms) stopAtEnd
   return { path, lines, statementsOk := result.statements.length
            stoppedAtEnd := result.stoppedAtEnd, error := result.error
            errorStatement := result.errorStatement }
@@ -153,6 +154,7 @@ structure Options where
   quiet : Bool := false
   dump : Option String := none
   preCore : Bool := false
+  pastEnd : Bool := false
 
 def usage : String :=
 "usage: m2core-parse [options] [file ...]
@@ -164,14 +166,16 @@ def usage : String :=
                         holding <corpus>.json
   --write-baseline DIR  write <corpus>.json baselines into DIR
   --quiet               do not list failing files
+  --past-end            keep parsing after a top-level `end` (for inspecting the
+                        parser; M2 does not read that text, so no baselines)
   --pre-core            single files and expressions: read without the synonyms
                         that Core exports (corpora decide this themselves)
   --tree                print the parse trees of the given files
   --expr SOURCE         print the parse trees of SOURCE
   --batch FILE          FILE holds NUL-separated sources; print each one's trees,
                         followed by a line holding only %%
-  --dump OUT            with --corpus: one JSON line per statement, with its
-                        file, source range and tree"
+  --dump OUT            one JSON line per statement of the files and corpora,
+                        with its file, source range and tree"
 
 private def parseArgs : List String → Options → Except String Options
   | [], o => .ok o
@@ -185,6 +189,7 @@ private def parseArgs : List String → Options → Except String Options
   | "--tree" :: r, o => parseArgs r { o with tree := true }
   | "--expr" :: v :: r, o => parseArgs r { o with exprs := o.exprs ++ [v] }
   | "--batch" :: v :: r, o => parseArgs r { o with batch := some v }
+  | "--past-end" :: r, o => parseArgs r { o with pastEnd := true }
   | "--pre-core" :: r, o => parseArgs r { o with preCore := true }
   | "--quiet" :: r, o => parseArgs r { o with quiet := true }
   | "--dump" :: v :: r, o => parseArgs r { o with dump := some v }
@@ -227,7 +232,7 @@ private def runCorpus (o : Options) (root : System.FilePath) (scenario : String)
     let synonyms :=
       if scenario == "files" then (if o.preCore then [] else coreSynonyms)
       else corpusSynonyms scenario
-    files := files.push (← parseFile synonyms root path)
+    files := files.push (← parseFile synonyms (!o.pastEnd) root path)
   let report : Report := { scenario, files, milliseconds := (← IO.monoMsNow) - start }
   unless o.quiet do
     for f in report.files do
@@ -283,10 +288,16 @@ def run (args : List String) : IO UInt32 := do
   if o.corpora.isEmpty && o.files.isEmpty then
     IO.eprintln usage
     return 2
+  if o.pastEnd && (o.baseline.isSome || o.writeBaseline.isSome) then
+    IO.eprintln "--past-end cannot be used with baselines"
+    return 2
   if let some out := o.dump then
-    let root ← findM2Src o
     let handle ← IO.FS.Handle.mk out .write
     let stream := IO.FS.Stream.ofHandle handle
+    for f in o.files do
+      dumpStatements stream synonyms "." f
+    if o.corpora.isEmpty then return 0
+    let root ← findM2Src o
     for c in o.corpora do
       for path in (← corpusFiles root c) do
         dumpStatements stream (corpusSynonyms c) root path

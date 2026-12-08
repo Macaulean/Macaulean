@@ -1,0 +1,20 @@
+(= a (+ 1 2))
+(-> x x)
+(adj f (paren (, x y)))
+(brace (, (, 1 2) 3))
+(paren (; a b))
+(paren (+ a b))
+(bracket)
+(, 1 _)
+2
+1 ;
+2 ;
+(return _)
+x
+(if a b)
+(paren (if a b c))
+(while a (do b))
+(for i (from 1) (to 3) (do i))
+(paren (try a (else b)))
+(= a (if b c))
+(not x)

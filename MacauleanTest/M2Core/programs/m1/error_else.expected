@@ -1,0 +1,2 @@
+(if true 1)
+error 2:0: syntax error at 'else'

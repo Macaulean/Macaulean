@@ -57,6 +57,13 @@ tree read in file (non-interactive) mode. M2Core's reader is the definition.
 Golden counts can be checked by hand on small files, because real M2 does not
 expose this count.
 
+Two things follow `readeval4` and the loading order:
+- a statement that is the bare symbol `end` is counted and ends the file, since
+  M2 reads no further (`--past-end` parses on, for inspection only);
+- `m2/exports.m2` exports words such as `→` and `≤` as synonyms of operators,
+  which then parse like them. P-core is read without these synonyms, all other
+  corpora with them.
+
 ### 3.2 Load metric (L-*)
 
 The harness runs the startup with the reference or fast instance and a
@@ -138,7 +145,18 @@ lake exe m2core-load [--scenario L-core|L-preload|L-pkg:<Pkg>] [--strict|--lenie
 ```
 
 `m2core-parse` is the same tool for the P-* corpora. Its per-file results go into
-the same JSON shape.
+the same JSON shape (with `ok` in place of `statements_total`, which is unknown
+for a file that fails to parse). When several corpora are run, the report is a
+list with one object per corpus. `lake exe m2core-parse` without arguments lists
+the options.
+
+```
+lake exe m2core-parse --corpus all --baseline docs/m2core/baselines   # check
+lake exe m2core-parse --corpus all --write-baseline docs/m2core/baselines
+python3 scripts/m2core/diff_grouping.py      # grouping and acceptance against M2
+lake exe m2core-parse --corpus all --json r.json &&
+  python3 scripts/m2core/check_parse_errors.py r.json <M2>/M2/Macaulay2
+```
 
 ## 5. Regression rule
 
@@ -199,5 +217,7 @@ checks).
 | `scripts/m2core/dump_globals.m2` | done: no-core namespace oracle |
 | `scripts/m2core/dump_core_dictionary.m2` | done: post-Core namespace oracle |
 | `scripts/m2core/fs_manifest.py` | done: file and process trace of real startup and package loads |
-| `m2core-parse`, `m2core-load` | to do (Subprojects A/B) |
+| `m2core-parse`, baselines in `baselines/P-*.json` | done |
+| `scripts/m2core/diff_grouping.py`, `check_parse_errors.py` | done: parser against real M2 (grouping, acceptance, error positions) |
+| `m2core-load` | to do (Subproject B) |
 | snippet corpora S-lang / S-math | to do (Subproject G); seed from the spec's ✔ examples |

@@ -1,0 +1,2 @@
+(= x 1) ;
+error 2:6: syntax error: unmatched )

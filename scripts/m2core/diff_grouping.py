@@ -12,6 +12,7 @@ Case sets (default: all but `corpus`):
   hand     a fixed list
   pairs    every pair of operators and keyword forms
   fuzz     random token strings (acceptance) and random expressions (grouping)
+  programs every statement of the stage programs (MacauleanTest/M2Core/programs)
   corpus   every statement of a `m2core-parse --dump` file (--dump FILE)
 
 usage: diff_grouping.py [--sets hand,pairs,fuzz] [--seed N] [--count N]
@@ -543,14 +544,22 @@ def main():
     rng = random.Random(args.seed)
     failures = 0
     for name in args.sets.split(","):
-        if name == "corpus":
-            cases = [c for c in corpus_cases(args.dump, args.m2_src)
+        if name in ("corpus", "programs"):
+            dump, root = args.dump, args.m2_src
+            if name == "programs":
+                dump, root = os.path.join(work, "programs.jsonl"), REPO
+                folder = os.path.join("MacauleanTest", "M2Core", "programs", "m1")
+                files = sorted(os.path.join(folder, f)
+                               for f in os.listdir(os.path.join(REPO, folder))
+                               if f.endswith(".m2"))
+                subprocess.run([args.parser, "--dump", dump, *files], cwd=REPO, check=True)
+            cases = [c for c in corpus_cases(dump, root)
                      # never hand M2 text that could touch the system if misread
                      if not re.search(r"\b(removeFile|removeDirectory|run|exec|fork|kill)\b", c[1])]
             sources = ["x -> (\n" + text + "\n)" for _, text, _ in cases]
             expected = [["function", convert(read_sexpr(tree))] for _, _, tree in cases]
             names = [where + "  " + text[:100] for where, text, _ in cases]
-            failures += compare("corpus statements", sources, expected, args.m2, work,
+            failures += compare(name + " statements", sources, expected, args.m2, work,
                                 args.verbose, names)
             continue
         if name == "hand":

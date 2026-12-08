@@ -29,6 +29,11 @@ name = "MRDI"
 roots = ["MRDI", "MRDI.Poly", "MRDI.Uuid"]
 precompileModules = true
 
+[[input_dir]]
+name = "m2corePrograms"
+path = "MacauleanTest/M2Core/programs"
+text = true
+
 # M2Core lives in Macaulean/M2Core/ but its modules are `M2Core.*`, so that the
 # `Macaulean` library, which owns every `Macaulean.*` module, does not claim them.
 [[lean_lib]]
@@ -38,7 +43,7 @@ roots = ["M2Core"]
 
 [[lean_lib]]
 name = "MacauleanTest"
-needs = ["intentWidgetTest"]
+needs = ["intentWidgetTest", "m2corePrograms"]
 
 [[lean_exe]]
 name = "macaulean"

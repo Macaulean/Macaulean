@@ -398,20 +398,22 @@ structure UnitResult where
 def Reader.nextStart (r : Reader) : Option Pos :=
   (r.state.cache.toList ++ r.state.tokens).find? (fun t => !t.isNewline) |>.map (·.pos)
 
-private def readAll : Nat → Reader → List Reader.Statement → UnitResult
+private def readAll (stopAtEnd : Bool) : Nat → Reader → List Reader.Statement → UnitResult
   | 0, _, acc => { statements := acc.reverse, error := some ⟨.fuel, ⟨0, 0⟩, "reader out of fuel"⟩ }
   | fuel + 1, r, acc =>
     match r.next with
     | .eof => { statements := acc.reverse }
     | .error e => { statements := acc.reverse, error := some e, errorStatement := r.nextStart }
     | .statement s rest =>
-      if s.isEnd then { statements := (s :: acc).reverse, stoppedAtEnd := true }
-      else readAll fuel rest (s :: acc)
+      if stopAtEnd && s.isEnd then { statements := (s :: acc).reverse, stoppedAtEnd := true }
+      else readAll stopAtEnd fuel rest (s :: acc)
 
-/-- Parse a source unit, stopping at the first error or at a top-level `end`. -/
-def parseUnit (r : Reader) : UnitResult :=
+/-- Parse a source unit, stopping at the first error or at a top-level `end`.
+With `stopAtEnd := false` the text after `end`, which M2 never reads, is parsed
+too. -/
+def parseUnit (r : Reader) (stopAtEnd : Bool := true) : UnitResult :=
   -- every statement uses at least one token
-  readAll (r.state.tokens.length + 1) r []
+  readAll stopAtEnd (r.state.tokens.length + 1) r []
 
 def parseString (source : String) (synonyms : Synonyms := []) : UnitResult :=
   parseUnit ((Reader.ofString source).withSynonyms synonyms)
