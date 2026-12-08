@@ -236,49 +236,42 @@ the source `m2/` directory. The other two are produced by the build
     functions (`typicalvalues.m2:131–190`). This is why the startup tracer cannot
     wrap them.
 
-### 3.4 Populating the VFS: manifests
+### 3.4 Populating the VFS: a lock file over a source folder
 
-A **VFS image** is a manifest plus contents:
-- The manifest lists each path, its role (core / package / aux), its size and its
-  SHA-256 hash.
-- The contents can be packaged in either of two ways:
-  - **directly as Lean data**: a generated `.lean` file with string literals,
-    following the `m2_source%` pattern in `Interpreter/SourceFile.lean`;
-  - **by reference**: the manifest plus an `input_file`/hash check in
-    `lakefile.toml`, with the contents read at elaboration time.
+**Decided 2026-12-08.** A **VFS image** is a *lock file* (path, role, size and
+SHA-256 of each file) over a **source folder** that can be swapped:
 
-Images can be built from the source tree in several sizes:
+- now: the local M2 checkout, given by a Lake option or environment variable
+  (default `../M2` next to the Macaulean checkout);
+- once others use M2Core: a separate sources repository, tagged by M2 version.
+
+The lock is checked on every build and a mismatch fails. Updating the lock is a
+separate, explicit command. How Lake 4.33.1 tracks the files (a directory input
+or one `input_file` each) is checked in Subproject B.
+
+Images can be built in several sizes:
 1. **`core`**: everything under `m2/` plus the substituted `startup.m2`. This is
    about 1.1 MB, matching the 99 files measured. It goes first.
 2. **`core+preload`**: adds the 23 preloaded packages and their directories
    (about 2 MB more).
 3. **package closures**: adds `Pkg.m2` plus `Pkg/**` for each `needsPackage`
-   target. Dependencies are found by recording an `IOWorld` run, since
-   `needsPackage` calls inside packages are dynamic. The measured closure for
-   `needsPackage "Saturation"` is 6 packages and 39 files.
+   target. The measured closure for `needsPackage "Saturation"` is 6 packages
+   and 39 files.
 
-Over-including is harmless and under-including is detectable. Every
-`readFile`/`stat` miss in the PureWorld is logged, and the recording run lists
-each path that was touched.
+Every `readFile`/`stat` miss in the PureWorld is logged, so missing content shows up.
 
-### 3.5 In the Lean DSL
+### 3.5 In the Lean DSL, and external packages
 
-When an `m2core` input triggers `load`, `needs` or `needsPackage` during
-elaboration, there are two options.
+A session's PureWorld starts from a locked image. A user adds a folder of their
+own packages to the pure file system (syntax to be settled in Subproject F), and
+M2's own `needsPackage` path search finds them. A missing file is an M2 error, as
+in real M2.
 
-- **Pinned images (default).** The session's PureWorld starts from a fixed image,
-  e.g. `core` plus a declared package list. A missing file is an M2 error
-  ("file not found"), exactly as in real M2. The image's hash is part of the
-  session and of any theorem's statement context.
-- **Pin-on-read (convenience).** The elaborator reads a missing file from the real
-  source tree once, adds it with its hash to the session's overlay (stored in an
-  `EnvExtension`, the way the current `DSL.lean` stores its `Session`), and
-  re-runs the statement. Later elaborations are deterministic because the content
-  is now part of the environment. Lake must rebuild when the source changes, so
-  the hash also goes into a `lakefile` input.
+**Locked contents are trusted input** to anything proved about a run.
 
-In both cases, **the pinned contents are trusted input** to anything proved about
-the run, in the same way `Buchberger.m2` is today.
+**Updating Core** is also an interpreter change: update the sources and lock,
+rerun `regen.sh`, fix what the load harness shows, rebuild the snapshot. Each
+Macaulean release supports one M2 version.
 
 ### 3.6 The startup cost in the reference instance
 
@@ -300,8 +293,9 @@ and runs thousands of method installations. The options:
   D-level state and load only the files a snippet needs. A hand-picked list of
   `needs` targets is fine here, because `needs` handles dependencies.
 
-**Recommendation:** use (a) for practical work, (c) for proofs that must not trust
-native code, and add (b) later. State the trust boundary in every theorem
+**Decided 2026-12-08:** both (a) for practical work and (c) for proofs that must not
+trust native code; add (b) later. A kernel spike in milestone M2 checks that the
+reference instance's data structures reduce fast enough for (c). State the trust boundary in every theorem
 generated from a snapshot.
 
 ## 4. Primitive-by-primitive semantics (reference)
@@ -327,20 +321,16 @@ mode: a deterministic error such as `"not available in pure mode: <name>"`.
 | `stdio`/`stderr` output | captured into an output buffer in the state | B/C |
 | everything else effectful | strict stub | — |
 
-## 5. Open questions
+## 5. Decisions and remaining questions
 
-1. **Version pinning for the VFS.** Should the `core` image come from the 1.26.06
-   source tree (which matches the D sources we follow) or from the installed
-   1.25.11 `/usr/share/Macaulay2` (which matches the binary we compare against)?
-   A plausible answer: build from source, and use the installed tree only for
-   differential runs.
-2. **Generated files.** These are mostly resolved: `version.m2` and `tvalues.m2`
-   (§3.3). Still to confirm: no other generated input is reached on the
-   `--no-preload` path. Check by running the `core` image under `IOWorld` with
-   misses logged.
-3. **Image format.** Should images be Lean string literals (simple, but
-   multi-MB `.olean`s), or an external content-addressed archive with a
-   hash-checked loader?
-4. **Snapshot trust.** Is option (a) of §3.6 acceptable for the intended uses?
-5. **Preloaded packages.** Should the DSL default to `--no-preload` behavior
-   (smaller, faster) or match a normal M2 session?
+Decided 2026-12-08:
+- Images are built from the **1.26.06 source**; the installed tree is used only
+  for differential runs.
+- Image format: lock file over a swappable source folder (§3.4). Check licensing
+  (M2 is GPL) before publishing a sources repository.
+- Proofs: boot snapshot and minimal boot profiles (§3.6).
+- `--no-preload` first; preloading is a later milestone.
+
+Still to confirm: no build-generated input other than `version.m2` and
+`tvalues.m2` is reached on the `--no-preload` path. Check by running the `core`
+image under `IOWorld` with misses logged.

@@ -23,8 +23,13 @@ Every report records:
 - the binary version used for oracle data
 
 When the source or the binary changes, the oracle data in `docs/m2core/data/` is
-regenerated with `scripts/m2core/regen.sh --measure` (plus `fs_manifest.py`
-and `dump_core_dictionary.m2`). The diff is reviewed in the same commit.
+regenerated with `scripts/m2core/regen.sh <M2>/M2/Macaulay2 --measure`. The diff
+is reviewed in the same commit.
+
+**Version policy.** Tests that call real M2 may run against a different version
+than the pinned source. Both versions are recorded in the report, and known
+differences are tagged. Between `release-1.25.11` and `release-1.26.06` the raw
+interface gained 9 functions and lost none; the C++ engine was not compared.
 
 ## 2. Corpora
 

@@ -130,56 +130,46 @@ construction (`d/monoid.dd`, `d/monomial_ordering.dd`) go through D helper
 functions rather than a direct `Ccode` call, so their `c_functions` are empty.
 Read the cited source for those.
 
-## 4. Draft Lean API (sketch, not compiled)
+## 4. The Lean API: typed per area (sketch, not compiled)
 
-The interpreter sees engine objects only as opaque handles tagged with a kind.
-The engine is a class over a state type, so that:
-- the reference instance is pure (`StateT`)
-- the fast instance can be `IO` (FFI), or a pure model run natively
+**Decided 2026-12-08.** The engine is a set of typed classes. M2 code reaches
+them by name through interpreter-side wrappers:
 
-```lean
-namespace M2Core.Engine
-
-/-- One constructor per Raw class in d/classes.dd. -/
-inductive RawKind
-  | monomial | monomialOrdering | monoid | ring | ringElement | ringMap
-  | freeModule | matrix | mutableMatrix | mutableComplex | computation
-  | monomialIdeal | straightLineProgram | slEvaluator | slProgram
-  | homotopy | pathTracker | pointArray
-deriving DecidableEq, Repr
-
-/-- Interpreter-side handle: kind + index into engine state. -/
-structure Handle where
-  kind : RawKind
-  id   : Nat
-
-/-- Values crossing the boundary. Mirrors the Expr shapes the d/ wrappers accept
-and return (ints, bignums, rationals, strings, sequences, arrays of ints,
-handles, booleans). Floating-point/interval kinds are deferred. -/
-inductive Arg
-  | zz (n : Int) | qq (q : Rat) | str (s : String) | bool (b : Bool)
-  | handle (h : Handle) | seq (xs : Array Arg) | list (xs : Array Arg) | null
-
-/-- Engine failure = the `…OrNull` + engineErrorMessage() path. -/
-structure EngineError where
-  message : String
-
-class Engine (m : Type → Type) where
-  /-- Generic services (§1.4). Contract: `equal a b → hash a = hash b`. -/
-  hash     : Handle → m UInt32
-  equal    : Handle → Handle → m Bool        -- engine-side structural ===
-  toString : Handle → m String
-  /-- D-level operators (§1.2), keyed by operator symbol and operand kinds. -/
-  binop    : String → Arg → Arg → m (Except EngineError Arg)
-  unop     : String → Arg → m (Except EngineError Arg)
-  /-- Named raw builtins (§1.1), dispatched by name. Unknown names are not an
-  engine concern: the interpreter's registry decides stub vs. error. -/
-  call     : String → Array Arg → m (Except EngineError Arg)
+```
+M2 code → registry (by name) → wrapper (checks args, like d/interface.dd) → typed Engine method
 ```
 
-Generic `call` by name keeps the class small and lets codegen from
-`engine-interface.json` produce the registry. Typed per-area interfaces sit
-behind it. Their first groupings, in implementation order:
+```lean
+structure RingH   where id : Nat   -- one handle type per Raw class
+structure MonoidH where id : Nat
+structure ElemH   where id : Nat
+
+class Rings (m : Type → Type) where
+  polynomialRing : RingH → MonoidH → m RingH
+
+class Elements (m : Type → Type) where
+  ringVar : RingH → Int → m ElemH
+  add     : ElemH → ElemH → m ElemH
+
+-- plus Monoids, Matrices, Groebner, …, and a generic service class
+-- (hash, equality, printing). Contract: `equal a b → hash a = hash b`.
+
+/-- Wrapper: part of the interpreter, shared by all backends. -/
+def rawPolynomialRing [Engine m] : Builtin m
+  | #[.raw (.ring k), .raw (.monoid M)] => .raw <$> .ring <$> Rings.polynomialRing k M
+  | #[.raw (.ring _), _] => wrongArg 2 "a raw monoid"
+  | #[_, _]              => wrongArg 1 "a raw ring"
+  | _                    => wrongArg "0 or 2 arguments"
+```
+
+- Argument checking and M2's error messages live in the wrappers. Backends see
+  only well-typed calls and report engine errors through the monad.
+- Classes grow one function at a time. A `raw*` name without a wrapper is an
+  automatic stub that reports its name.
+- Operators on raw values go through the same typed methods.
+
+`engine-interface.json` supplies the names for the registry. The first area
+groupings, in implementation order:
 
 | area | first functions (T1 in **bold**) | notes |
 |---|---|---|
@@ -286,17 +276,17 @@ themselves.
   name, class of value, and protection, for every symbol in the no-core global
   dictionary.
 
-## Open questions
+## Decisions (2026-12-08)
 
-1. **API granularity.** The draft uses a single name-dispatched `call`. Do we want
-   typed per-area classes from the start, or generate them later from the JSON?
-2. **Hash stability.** Real M2 hashes Raw rings by a sequence number and elements
-   by content. Should the Lean model copy those algorithms? Copying them is only
-   needed if some m2 output depends on hash order (e.g. iteration order of hash
-   tables printed during tests).
-3. **Mutable matrices and computations.** These are stateful engine objects. In
-   the pure instance they live in the engine state. Is that acceptable for the
-   reference semantics?
-4. **Version pinning.** We have a 1.26.06 source and a 1.25.11 binary. Which
-   version is normative for the startup corpus? The namespace differences are
-   small but real.
+1. **API granularity:** typed per area (§4).
+2. **Hash stability:** M2's hash algorithms are copied only where output can
+   observe them.
+3. **Stateful engine objects** (computations, mutable matrices) live in engine
+   state, including in the reference instance.
+4. **Version:** the 1.26.06 source is normative; the 1.25.11 binary is an
+   approximate oracle (see [harness.md](harness.md) §6).
+
+A remote engine backend (a running M2) is built only if there is a need. It
+checks the version on connect and requires a match unless overridden, sends only
+raw calls and raw operators, names any missing function with the remote version,
+and is available to the fast instance only, never to proofs.
