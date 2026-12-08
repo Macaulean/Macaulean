@@ -346,7 +346,7 @@ private def lexLoop (ops : List (List UInt8 × Entry)) :
         let (c', bytes) := Cursor.takeN (Char8.utf8Length ch) c []
         let (c', bytes) := if c'.isAt 0 '=' then c'.take bytes else (c', bytes)
         let text := textOfBytes bytes.reverse
-        emit .word text (mathWordInfo text) c'
+        emit .word text (wordInfo text) c'
       else if Char8.isAlpha ch then
         let (c', bytes) := c.take []
         let (c', bytes) := c'.takeWhile

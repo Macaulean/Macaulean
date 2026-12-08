@@ -261,9 +261,6 @@ private def findInfo (name : String) : List Entry → WordInfo
 /-- The parse information of an identifier-shaped word (`makeUniqueWord`). -/
 def identifierInfo (name : String) : WordInfo := findInfo name keywordTable
 
-/-- The parse information of a mathematical-operator word. -/
-def mathWordInfo (name : String) : WordInfo := findInfo name wordTable
-
 /-- The parse information of any word of the table. -/
 def wordInfo (name : String) : WordInfo := findInfo name wordTable
 
