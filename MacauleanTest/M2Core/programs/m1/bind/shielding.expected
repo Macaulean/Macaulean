@@ -1,0 +1,9 @@
+(local-assign 0 0 1)
+(local-assign 1 0 2)
+  warning 2:0: local declaration of x shields variable with same name
+(local-fetch 1 0)
+(global-assign f (function restargs: false numparms: 0 framesize: 2 (semi (local-assign 0 0 1) (local-assign 1 0 2) (local-fetch 1 0))))
+  frame y y
+  warning 4:19: local declaration of y shields variable with same name
+(global-fetch end)
+file frame x x

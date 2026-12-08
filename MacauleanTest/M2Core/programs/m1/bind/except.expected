@@ -1,0 +1,6 @@
+(global-assign f (function restargs: false numparms: 0 framesize: 1 (try framesize: 2 code: (local-assign 0 0 1) then: (null) else: (null) do: (semi (local-assign 1 0 (local-fetch 0 0)) (local-fetch 0 1)))))
+  frame a
+  frame e b
+(global-assign g (function restargs: false numparms: 0 framesize: 1 (try framesize: 1 code: 1 then: (local-assign 0 0 2) else: (null) do: (sequence (local-fetch 0 0) (local-fetch 0 1)))))
+  frame c
+  frame e

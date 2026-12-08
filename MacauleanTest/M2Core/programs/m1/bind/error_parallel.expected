@@ -1,0 +1,2 @@
+file frame a
+bind error 1:4: syntax error: parallel assignment expected symbol

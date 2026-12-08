@@ -1,0 +1,97 @@
+{
+ "m2_args": [
+  "-q",
+  "--no-readline",
+  "--silent",
+  "--no-preload",
+  "-e",
+  "needsPackage \"Saturation\"; exit 0"
+ ],
+ "m2_version": "1.25.11",
+ "files_read_by_role": {
+  "core": {
+   "files": 99,
+   "bytes": 1098383
+  },
+  "other": {
+   "files": 1,
+   "bytes": 560
+  },
+  "package": {
+   "files": 6,
+   "bytes": 157472
+  },
+  "package-aux": {
+   "files": 33,
+   "bytes": 209682
+  }
+ },
+ "distinct_nonsystem_paths": 801,
+ "nonsystem_syscalls": {
+  "readlink": 6586,
+  "newfstatat": 2965,
+  "openat": 141,
+  "execve": 9,
+  "access": 2,
+  "statx": 2,
+  "faccessat2": 1
+ },
+ "failed_probes_by_role": {
+  "core:EINVAL": 1224,
+  "cwd:ENOENT": 1,
+  "doc:ENOTDIR": 2,
+  "not-a-path:ENAMETOOLONG": 26,
+  "other:EINVAL": 3967,
+  "other:ENOENT": 8,
+  "package:EINVAL": 36,
+  "package-aux:EINVAL": 73,
+  "package-dir:EINVAL": 1285
+ },
+ "subprocesses": [
+  {
+   "path": "/usr/bin/M2",
+   "argv": "M2 -q --no-readline --silent --no-preload -e needsPackage \\\"Saturation\\\"; exit 0"
+  },
+  {
+   "path": "/usr/bin/dirname",
+   "argv": "dirname /usr/bin/M2"
+  },
+  {
+   "path": "/usr/bin/dirname",
+   "argv": "dirname /usr/bin/M2"
+  },
+  {
+   "path": "/usr/bin/M2-binary",
+   "argv": "/usr/bin/M2-binary -q --no-readline --silent --no-preload -e needsPackage \\\"Saturation\\\"; exit 0"
+  },
+  {
+   "path": "/bin/sh",
+   "argv": "sh -c -- 2>/dev/null >/dev/null ulimit -c unlimited; "
+  },
+  {
+   "path": "/bin/sh",
+   "argv": "sh -c -- 2>/dev/null >/dev/null ulimit -t 700; "
+  },
+  {
+   "path": "/bin/sh",
+   "argv": "sh -c -- 2>/dev/null >/dev/null ulimit -m 850000; "
+  },
+  {
+   "path": "/bin/sh",
+   "argv": "sh -c -- 2>/dev/null >/dev/null ulimit -s 8192; "
+  },
+  {
+   "path": "/bin/sh",
+   "argv": "sh -c -- 2>/dev/null >/dev/null ulimit -n 512; "
+  }
+ ],
+ "files_opened_for_write": [],
+ "packages_loaded": [
+  "Elimination",
+  "LLLBases",
+  "OldChainComplexes",
+  "Saturation",
+  "SimpleDoc",
+  "Text"
+ ]
+}

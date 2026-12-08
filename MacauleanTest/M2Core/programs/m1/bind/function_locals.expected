@@ -1,0 +1,15 @@
+(global-assign f (function restargs: false numparms: 0 framesize: 1 (semi (local-assign 0 0 1) (global-assign b 2) (sequence (local-fetch 0 0) (global-fetch b)))))
+  frame a
+(global-assign g (function restargs: false numparms: 0 framesize: 1 (semi (local-assign 0 0 (local-fetch 0 0)) (local-fetch 0 0))))
+  frame a
+(global-assign h (function restargs: true numparms: 1 framesize: 2 (semi (local-assign 1 0 (2-OP + (local-fetch 1 0) 1)) (local-fetch 1 0))))
+  frame x x
+  warning 4:10: local declaration of x shields variable with same name
+(global-assign k (function restargs: false numparms: 0 framesize: 1 (semi (if (global-fetch true) then: (local-assign 0 0 1) else: (null)) (local-fetch 0 0))))
+  frame c
+(global-assign m (function restargs: false numparms: 0 framesize: 1 (semi (local-assign 0 0 1) (function restargs: false numparms: 0 framesize: 1 (semi (local-assign 0 1 2) (local-assign 0 0 (local-fetch 0 1)) (function restargs: false numparms: 0 framesize: 0 (sequence (local-fetch 0 1) (local-fetch 0 0))))))))
+  frame y
+  frame z
+  frame
+(global-assign n (function restargs: false numparms: 0 framesize: 3 (semi (try framesize: 0 code: (local-assign 0 0 1) then: (null) else: (local-assign 1 0 2) do: (null)) (while (global-fetch false) do: (local-assign 2 0 3)) (sequence (local-fetch 0 0) (local-fetch 1 0) (local-fetch 2 0)))))
+  frame d e w

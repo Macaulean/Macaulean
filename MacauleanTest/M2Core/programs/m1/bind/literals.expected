@@ -1,0 +1,5 @@
+(sequence 0 7 123456789012345678901234567890 5 15 255)
+(sequence (real 15 -1 53) (real 5 -1 53) (real 1 3 53) (real 125 -4 53) (real 2 2 53) (real 3 0 100) (real 15 1 30))
+(error "expected precision to be a small non-negative integer")
+"a\n\t\"\\AA€"
+"x\"y\\z///w"

@@ -1,0 +1,1078 @@
+role	path	syscall	outcome	flags	count
+other		statx	ok		2
+not-a-path	-- -*- mode: M2; coding: utf-8 -*-\nNode\n  Key\n     wikipe...	newfstatat	ENAMETOOLONG		2
+not-a-path	-- -*- mode: M2; coding: utf-8 -*-\nNode\n  Key\n    SimpleD...	newfstatat	ENAMETOOLONG		2
+other	.	newfstatat	ok		6
+other	./Elimination.m2	newfstatat	ENOENT		1
+other	./LLLBases.m2	newfstatat	ENOENT		1
+other	./OldChainComplexes.m2	newfstatat	ENOENT		1
+other	./Saturation.m2	newfstatat	ENOENT		1
+other	./SimpleDoc.m2	newfstatat	ENOENT		1
+other	./Text.m2	newfstatat	ENOENT		1
+other	/bin/sh	execve	ok	sh -c -- 2>/dev/null >/dev/null ulimit -c unlimited; 	1
+other	/bin/sh	execve	ok	sh -c -- 2>/dev/null >/dev/null ulimit -m 850000; 	1
+other	/bin/sh	execve	ok	sh -c -- 2>/dev/null >/dev/null ulimit -n 512; 	1
+other	/bin/sh	execve	ok	sh -c -- 2>/dev/null >/dev/null ulimit -s 8192; 	1
+other	/bin/sh	execve	ok	sh -c -- 2>/dev/null >/dev/null ulimit -t 700; 	1
+other	/etc/selinux/config	access	ENOENT		2
+other	/usr	newfstatat	ok		1
+other	/usr	readlink	EINVAL		1323
+other	/usr/	faccessat2	ok		1
+other	/usr/	newfstatat	ok		2
+other	/usr/bin	newfstatat	ok		1
+other	/usr/bin	readlink	EINVAL		1
+other	/usr/bin/M2	execve	ok	M2 -q --no-readline --silent --no-preload -e needsPackage \"Saturation\"; exit 0	1
+other	/usr/bin/M2	openat	ok	read	1
+other	/usr/bin/M2-binary	execve	ok	/usr/bin/M2-binary -q --no-readline --silent --no-preload -e needsPackage \"Saturation\"; exit 0	1
+other	/usr/bin/M2-binary	readlink	EINVAL		1
+other	/usr/bin/dirname	execve	ok	dirname /usr/bin/M2	2
+other	/usr/bin/dirname	newfstatat	ok		2
+other	/usr/share	readlink	EINVAL		1321
+other	/usr/share/Macaulay2	readlink	EINVAL		1321
+package-dir	/usr/share/Macaulay2/	newfstatat	ok		2
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/Ext.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/Tor.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/betti.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/chaincomplexes.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/betti-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/caret-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/chainComplex-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/doc10.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/doc9.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/docs.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/kernel-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/map-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/ov_chaincomplexes.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/regularity-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/resolution-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/docs/underscore-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/gradedmodules.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./OldChainComplexes/res.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./Saturation/annihilator-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./Saturation/annihilator-test.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./Saturation/doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./Saturation/quotient-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./Saturation/quotient-test.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./Saturation/saturate-doc.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./Saturation/saturate-test.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./SimpleDoc/example.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./SimpleDoc/helpers.m2	newfstatat	ok		1
+package-aux	/usr/share/Macaulay2/./SimpleDoc/templates.m2	newfstatat	ok		1
+package-dir	/usr/share/Macaulay2/Core	readlink	EINVAL		1224
+core	/usr/share/Macaulay2/Core/	newfstatat	ok		2
+core	/usr/share/Macaulay2/Core/Core.m2	newfstatat	ok		3
+core	/usr/share/Macaulay2/Core/Core.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/Core.m2	readlink	EINVAL		1
+core	/usr/share/Macaulay2/Core/Hom.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/Hom.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/Hom.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/autoload.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/autoload.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/autoload.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/basis.m2	newfstatat	ok		19
+core	/usr/share/Macaulay2/Core/basis.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/basis.m2	readlink	EINVAL		8
+core	/usr/share/Macaulay2/Core/betti.m2	newfstatat	ok		8
+core	/usr/share/Macaulay2/Core/betti.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/betti.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/book.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/book.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/book.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/classes.m2	newfstatat	ok		84
+core	/usr/share/Macaulay2/Core/classes.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/classes.m2	readlink	EINVAL		73
+core	/usr/share/Macaulay2/Core/code.m2	newfstatat	ok		24
+core	/usr/share/Macaulay2/Core/code.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/code.m2	readlink	EINVAL		10
+core	/usr/share/Macaulay2/Core/combinatorics.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/combinatorics.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/combinatorics.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/complexes.m2	newfstatat	ok		9
+core	/usr/share/Macaulay2/Core/complexes.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/complexes.m2	readlink	EINVAL		4
+core	/usr/share/Macaulay2/Core/computations.m2	newfstatat	ok		9
+core	/usr/share/Macaulay2/Core/computations.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/computations.m2	readlink	EINVAL		4
+core	/usr/share/Macaulay2/Core/content.m2	newfstatat	ok		9
+core	/usr/share/Macaulay2/Core/content.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/content.m2	readlink	EINVAL		4
+core	/usr/share/Macaulay2/Core/debugging.m2	newfstatat	ok		19
+core	/usr/share/Macaulay2/Core/debugging.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/debugging.m2	readlink	EINVAL		11
+core	/usr/share/Macaulay2/Core/document.m2	newfstatat	ok		31
+core	/usr/share/Macaulay2/Core/document.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/document.m2	readlink	EINVAL		17
+core	/usr/share/Macaulay2/Core/dotdot.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/dotdot.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/dotdot.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/engine.m2	newfstatat	ok		20
+core	/usr/share/Macaulay2/Core/engine.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/engine.m2	readlink	EINVAL		9
+core	/usr/share/Macaulay2/Core/enginering.m2	newfstatat	ok		47
+core	/usr/share/Macaulay2/Core/enginering.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/enginering.m2	readlink	EINVAL		24
+core	/usr/share/Macaulay2/Core/examples.m2	newfstatat	ok		9
+core	/usr/share/Macaulay2/Core/examples.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/examples.m2	readlink	EINVAL		4
+core	/usr/share/Macaulay2/Core/exports.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/exports.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/exports.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/expressions.m2	newfstatat	ok		96
+core	/usr/share/Macaulay2/Core/expressions.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/expressions.m2	readlink	EINVAL		64
+core	/usr/share/Macaulay2/Core/factor.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/factor.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/factor.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/fano.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/fano.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/fano.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/files.m2	newfstatat	ok		9
+core	/usr/share/Macaulay2/Core/files.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/files.m2	readlink	EINVAL		4
+core	/usr/share/Macaulay2/Core/flint.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/flint.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/flint.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/fold.m2	newfstatat	ok		14
+core	/usr/share/Macaulay2/Core/fold.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/fold.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/format.m2	newfstatat	ok		95
+core	/usr/share/Macaulay2/Core/format.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/format.m2	readlink	EINVAL		81
+core	/usr/share/Macaulay2/Core/freealgebras.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/freealgebras.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/freealgebras.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/galois.m2	newfstatat	ok		14
+core	/usr/share/Macaulay2/Core/galois.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/galois.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/gateway.m2	newfstatat	ok		19
+core	/usr/share/Macaulay2/Core/gateway.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/gateway.m2	readlink	EINVAL		8
+core	/usr/share/Macaulay2/Core/gb.m2	newfstatat	ok		23
+core	/usr/share/Macaulay2/Core/gb.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/gb.m2	readlink	EINVAL		12
+core	/usr/share/Macaulay2/Core/genmat.m2	newfstatat	ok		9
+core	/usr/share/Macaulay2/Core/genmat.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/genmat.m2	readlink	EINVAL		4
+core	/usr/share/Macaulay2/Core/help.m2	newfstatat	ok		12
+core	/usr/share/Macaulay2/Core/help.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/help.m2	readlink	EINVAL		10
+core	/usr/share/Macaulay2/Core/hilbert.m2	newfstatat	ok		14
+core	/usr/share/Macaulay2/Core/hilbert.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/hilbert.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/html.m2	newfstatat	ok		32
+core	/usr/share/Macaulay2/Core/html.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/html.m2	readlink	EINVAL		24
+core	/usr/share/Macaulay2/Core/http.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/http.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/http.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/hypertext.m2	newfstatat	ok		92
+core	/usr/share/Macaulay2/Core/hypertext.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/hypertext.m2	readlink	EINVAL		66
+core	/usr/share/Macaulay2/Core/indeterminates.m2	newfstatat	ok		19
+core	/usr/share/Macaulay2/Core/indeterminates.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/indeterminates.m2	readlink	EINVAL		8
+core	/usr/share/Macaulay2/Core/installPackage.m2	newfstatat	ok		14
+core	/usr/share/Macaulay2/Core/installPackage.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/installPackage.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/integers.m2	newfstatat	ok		19
+core	/usr/share/Macaulay2/Core/integers.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/integers.m2	readlink	EINVAL		8
+core	/usr/share/Macaulay2/Core/integrate.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/integrate.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/integrate.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/intersect.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/intersect.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/intersect.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/intervals.m2	newfstatat	ok		5
+core	/usr/share/Macaulay2/Core/intervals.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/intervals.m2	readlink	EINVAL		3
+core	/usr/share/Macaulay2/Core/iterators.m2	newfstatat	ok		5
+core	/usr/share/Macaulay2/Core/iterators.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/iterators.m2	readlink	EINVAL		3
+core	/usr/share/Macaulay2/Core/last.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/last.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/last.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/latex.m2	newfstatat	ok		70
+core	/usr/share/Macaulay2/Core/latex.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/latex.m2	readlink	EINVAL		65
+core	/usr/share/Macaulay2/Core/lists.m2	newfstatat	ok		36
+core	/usr/share/Macaulay2/Core/lists.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/lists.m2	readlink	EINVAL		16
+core	/usr/share/Macaulay2/Core/loadsequence	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/local.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/local.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/local.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/localring.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/localring.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/localring.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/markdown.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/markdown.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/markdown.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/mathml.m2	newfstatat	ok		55
+core	/usr/share/Macaulay2/Core/mathml.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/mathml.m2	readlink	EINVAL		53
+core	/usr/share/Macaulay2/Core/matrix.m2	newfstatat	ok		15
+core	/usr/share/Macaulay2/Core/matrix.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/matrix.m2	readlink	EINVAL		7
+core	/usr/share/Macaulay2/Core/matrix1.m2	newfstatat	ok		78
+core	/usr/share/Macaulay2/Core/matrix1.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/matrix1.m2	readlink	EINVAL		34
+core	/usr/share/Macaulay2/Core/matrix2.m2	newfstatat	ok		19
+core	/usr/share/Macaulay2/Core/matrix2.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/matrix2.m2	readlink	EINVAL		8
+core	/usr/share/Macaulay2/Core/max.m2	newfstatat	ok		54
+core	/usr/share/Macaulay2/Core/max.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/max.m2	readlink	EINVAL		31
+core	/usr/share/Macaulay2/Core/methods.m2	newfstatat	ok		185
+core	/usr/share/Macaulay2/Core/methods.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/methods.m2	readlink	EINVAL		78
+core	/usr/share/Macaulay2/Core/minPres.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/minPres.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/minPres.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/modules.m2	newfstatat	ok		56
+core	/usr/share/Macaulay2/Core/modules.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/modules.m2	readlink	EINVAL		30
+core	/usr/share/Macaulay2/Core/modules2.m2	newfstatat	ok		24
+core	/usr/share/Macaulay2/Core/modules2.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/modules2.m2	readlink	EINVAL		10
+core	/usr/share/Macaulay2/Core/monideal.m2	newfstatat	ok		10
+core	/usr/share/Macaulay2/Core/monideal.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/monideal.m2	readlink	EINVAL		5
+core	/usr/share/Macaulay2/Core/monoids.m2	newfstatat	ok		39
+core	/usr/share/Macaulay2/Core/monoids.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/monoids.m2	readlink	EINVAL		19
+core	/usr/share/Macaulay2/Core/monomcurve.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/monomcurve.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/monomcurve.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/multilin.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/multilin.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/multilin.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/mutablemat.m2	newfstatat	ok		19
+core	/usr/share/Macaulay2/Core/mutablemat.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/mutablemat.m2	readlink	EINVAL		11
+core	/usr/share/Macaulay2/Core/nets.m2	newfstatat	ok		82
+core	/usr/share/Macaulay2/Core/nets.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/nets.m2	readlink	EINVAL		59
+core	/usr/share/Macaulay2/Core/newring.m2	newfstatat	ok		9
+core	/usr/share/Macaulay2/Core/newring.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/newring.m2	readlink	EINVAL		4
+core	/usr/share/Macaulay2/Core/obsolete.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/obsolete.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/obsolete.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/option.m2	newfstatat	ok		10
+core	/usr/share/Macaulay2/Core/option.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/option.m2	readlink	EINVAL		5
+core	/usr/share/Macaulay2/Core/packages.m2	newfstatat	ok		33
+core	/usr/share/Macaulay2/Core/packages.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/packages.m2	readlink	EINVAL		16
+core	/usr/share/Macaulay2/Core/peek.m2	newfstatat	ok		20
+core	/usr/share/Macaulay2/Core/peek.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/peek.m2	readlink	EINVAL		18
+core	/usr/share/Macaulay2/Core/polyrings.m2	newfstatat	ok		14
+core	/usr/share/Macaulay2/Core/polyrings.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/polyrings.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/powers.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/powers.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/powers.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/pretty.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/pretty.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/pretty.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/printing.m2	newfstatat	ok		18
+core	/usr/share/Macaulay2/Core/printing.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/printing.m2	readlink	EINVAL		10
+core	/usr/share/Macaulay2/Core/profile.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/profile.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/profile.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/programs.m2	newfstatat	ok		7
+core	/usr/share/Macaulay2/Core/programs.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/programs.m2	readlink	EINVAL		5
+core	/usr/share/Macaulay2/Core/pushforward.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/pushforward.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/pushforward.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/quotient.m2	newfstatat	ok		14
+core	/usr/share/Macaulay2/Core/quotient.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/quotient.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/quotring.m2	newfstatat	ok		34
+core	/usr/share/Macaulay2/Core/quotring.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/quotring.m2	readlink	EINVAL		14
+core	/usr/share/Macaulay2/Core/rationals.m2	newfstatat	ok		7
+core	/usr/share/Macaulay2/Core/rationals.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/rationals.m2	readlink	EINVAL		5
+core	/usr/share/Macaulay2/Core/reals.m2	newfstatat	ok		41
+core	/usr/share/Macaulay2/Core/reals.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/reals.m2	readlink	EINVAL		27
+core	/usr/share/Macaulay2/Core/regex.m2	newfstatat	ok		14
+core	/usr/share/Macaulay2/Core/regex.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/regex.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/remember.m2	newfstatat	ok		29
+core	/usr/share/Macaulay2/Core/remember.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/remember.m2	readlink	EINVAL		12
+core	/usr/share/Macaulay2/Core/ringmap.m2	newfstatat	ok		19
+core	/usr/share/Macaulay2/Core/ringmap.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/ringmap.m2	readlink	EINVAL		8
+core	/usr/share/Macaulay2/Core/rings.m2	newfstatat	ok		24
+core	/usr/share/Macaulay2/Core/rings.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/rings.m2	readlink	EINVAL		10
+core	/usr/share/Macaulay2/Core/robust.m2	newfstatat	ok		12
+core	/usr/share/Macaulay2/Core/robust.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/robust.m2	readlink	EINVAL		7
+core	/usr/share/Macaulay2/Core/run.m2	newfstatat	ok		14
+core	/usr/share/Macaulay2/Core/run.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/run.m2	readlink	EINVAL		6
+core	/usr/share/Macaulay2/Core/schubert.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/schubert.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/schubert.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/set.m2	newfstatat	ok		27
+core	/usr/share/Macaulay2/Core/set.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/set.m2	readlink	EINVAL		16
+core	/usr/share/Macaulay2/Core/shared.m2	newfstatat	ok		29
+core	/usr/share/Macaulay2/Core/shared.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/shared.m2	readlink	EINVAL		12
+core	/usr/share/Macaulay2/Core/startup.m2	newfstatat	ok		2
+core	/usr/share/Macaulay2/Core/startup.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/system.m2	newfstatat	ok		25
+core	/usr/share/Macaulay2/Core/system.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/system.m2	readlink	EINVAL		11
+core	/usr/share/Macaulay2/Core/testing.m2	newfstatat	ok		5
+core	/usr/share/Macaulay2/Core/testing.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/testing.m2	readlink	EINVAL		3
+core	/usr/share/Macaulay2/Core/texmacs.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/texmacs.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/texmacs.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/tvalues.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/tvalues.m2	openat	ok	read	2
+core	/usr/share/Macaulay2/Core/tvalues.m2	readlink	EINVAL		1
+core	/usr/share/Macaulay2/Core/typicalvalues.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/typicalvalues.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/typicalvalues.m2	readlink	EINVAL		2
+core	/usr/share/Macaulay2/Core/validate.m2	newfstatat	ok		26
+core	/usr/share/Macaulay2/Core/validate.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/validate.m2	readlink	EINVAL		18
+core	/usr/share/Macaulay2/Core/variables.m2	newfstatat	ok		25
+core	/usr/share/Macaulay2/Core/variables.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/variables.m2	readlink	EINVAL		17
+core	/usr/share/Macaulay2/Core/version.m2	newfstatat	ok		3
+core	/usr/share/Macaulay2/Core/version.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/version.m2	readlink	EINVAL		1
+core	/usr/share/Macaulay2/Core/webapp.m2	newfstatat	ok		4
+core	/usr/share/Macaulay2/Core/webapp.m2	openat	ok	read	1
+core	/usr/share/Macaulay2/Core/webapp.m2	readlink	EINVAL		2
+package	/usr/share/Macaulay2/Elimination.m2	newfstatat	ok		8
+package	/usr/share/Macaulay2/Elimination.m2	openat	ok	read	1
+package	/usr/share/Macaulay2/Elimination.m2	readlink	EINVAL		4
+package	/usr/share/Macaulay2/LLLBases.m2	newfstatat	ok		20
+package	/usr/share/Macaulay2/LLLBases.m2	openat	ok	read	1
+package	/usr/share/Macaulay2/LLLBases.m2	readlink	EINVAL		18
+package-dir	/usr/share/Macaulay2/OldChainComplexes	readlink	EINVAL		18
+package	/usr/share/Macaulay2/OldChainComplexes.m2	newfstatat	ok		7
+package	/usr/share/Macaulay2/OldChainComplexes.m2	openat	ok	read	1
+package	/usr/share/Macaulay2/OldChainComplexes.m2	readlink	EINVAL		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/Ext.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/Ext.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/Ext.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/Tor.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/Tor.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/Tor.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/betti.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/betti.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/betti.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/chaincomplexes.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/chaincomplexes.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/chaincomplexes.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs	readlink	EINVAL		12
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/betti-doc.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/betti-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/betti-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/caret-doc.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/caret-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/caret-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/chainComplex-doc.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/chainComplex-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/chainComplex-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/doc10.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/doc10.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/doc10.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/doc9.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/doc9.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/doc9.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/docs.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/docs.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/docs.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/kernel-doc.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/kernel-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/kernel-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/map-doc.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/map-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/map-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/ov_chaincomplexes.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/ov_chaincomplexes.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/ov_chaincomplexes.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/regularity-doc.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/regularity-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/regularity-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/resolution-doc.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/resolution-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/resolution-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/underscore-doc.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/underscore-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/docs/underscore-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/gradedmodules.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/gradedmodules.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/gradedmodules.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/res.m2	newfstatat	ok		3
+package-aux	/usr/share/Macaulay2/OldChainComplexes/res.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/OldChainComplexes/res.m2	readlink	EINVAL		1
+package-dir	/usr/share/Macaulay2/Saturation	readlink	EINVAL		40
+package	/usr/share/Macaulay2/Saturation.m2	newfstatat	ok		3
+package	/usr/share/Macaulay2/Saturation.m2	openat	ok	read	1
+package	/usr/share/Macaulay2/Saturation.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/Saturation/annihilator-doc.m2	newfstatat	ok		2
+package-aux	/usr/share/Macaulay2/Saturation/annihilator-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/annihilator-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/Saturation/annihilator-test.m2	newfstatat	ok		4
+package-aux	/usr/share/Macaulay2/Saturation/annihilator-test.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/annihilator-test.m2	readlink	EINVAL		3
+package-aux	/usr/share/Macaulay2/Saturation/doc.m2	newfstatat	ok		2
+package-aux	/usr/share/Macaulay2/Saturation/doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/Saturation/quotient-doc.m2	newfstatat	ok		2
+package-aux	/usr/share/Macaulay2/Saturation/quotient-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/quotient-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/Saturation/quotient-test.m2	newfstatat	ok		15
+package-aux	/usr/share/Macaulay2/Saturation/quotient-test.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/quotient-test.m2	readlink	EINVAL		14
+package-aux	/usr/share/Macaulay2/Saturation/saturate-doc.m2	newfstatat	ok		2
+package-aux	/usr/share/Macaulay2/Saturation/saturate-doc.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/saturate-doc.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/Saturation/saturate-test.m2	newfstatat	ok		20
+package-aux	/usr/share/Macaulay2/Saturation/saturate-test.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/saturate-test.m2	readlink	EINVAL		19
+package-aux	/usr/share/Macaulay2/Saturation/saturate3.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/saturate4.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/Saturation/saturate5.m2	openat	ok	read	1
+package-dir	/usr/share/Macaulay2/SimpleDoc	readlink	EINVAL		3
+package	/usr/share/Macaulay2/SimpleDoc.m2	newfstatat	ok		12
+package	/usr/share/Macaulay2/SimpleDoc.m2	openat	ok	read	1
+package	/usr/share/Macaulay2/SimpleDoc.m2	readlink	EINVAL		4
+package-aux	/usr/share/Macaulay2/SimpleDoc/doc.txt	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/SimpleDoc/example.m2	newfstatat	ok		5
+package-aux	/usr/share/Macaulay2/SimpleDoc/example.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/SimpleDoc/example.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/SimpleDoc/helpers-doc.txt	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/SimpleDoc/helpers.m2	newfstatat	ok		5
+package-aux	/usr/share/Macaulay2/SimpleDoc/helpers.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/SimpleDoc/helpers.m2	readlink	EINVAL		1
+package-aux	/usr/share/Macaulay2/SimpleDoc/templates.m2	newfstatat	ok		5
+package-aux	/usr/share/Macaulay2/SimpleDoc/templates.m2	openat	ok	read	1
+package-aux	/usr/share/Macaulay2/SimpleDoc/templates.m2	readlink	EINVAL		1
+package	/usr/share/Macaulay2/Text.m2	newfstatat	ok		16
+package	/usr/share/Macaulay2/Text.m2	openat	ok	read	1
+package	/usr/share/Macaulay2/Text.m2	readlink	EINVAL		6
+doc	/usr/share/doc/Macaulay2/	newfstatat	ok		3
+doc	/usr/share/doc/Macaulay2/	openat	ok	dir	1
+doc	/usr/share/doc/Macaulay2/A1BrouwerDegrees	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/A1BrouwerDegrees/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AInfinity	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AInfinity/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AbstractSimplicialComplexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AbstractSimplicialComplexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AbstractToricVarieties	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AbstractToricVarieties/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AdjointIdeal	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AdjointIdeal/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AdjunctionForSurfaces	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AdjunctionForSurfaces/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AlgebraicSplines	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AlgebraicSplines/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AllMarkovBases	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AllMarkovBases/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AnalyzeSheafOnP1	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AnalyzeSheafOnP1/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AssociativeAlgebras	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/AssociativeAlgebras/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BGG	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BGG/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BIBasis	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BIBasis/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BeginningMacaulay2	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BeginningMacaulay2/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Benchmark	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Benchmark/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BernsteinSato	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BernsteinSato/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Bertini	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Bertini/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BettiCharacters	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BettiCharacters/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BinomialEdgeIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BinomialEdgeIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Binomials	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Binomials/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BoijSoederberg	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BoijSoederberg/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Book3264Examples	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Book3264Examples/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BooleanGB	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/BooleanGB/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Brackets	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Brackets/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Browse	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Browse/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Bruns	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Bruns/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/COPYING-GPL-2	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/COPYING-GPL-2/	newfstatat	ENOTDIR		1
+doc	/usr/share/doc/Macaulay2/COPYING-GPL-3	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/COPYING-GPL-3/	newfstatat	ENOTDIR		1
+doc	/usr/share/doc/Macaulay2/CellularResolutions	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CellularResolutions/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ChainComplexExtras	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ChainComplexExtras/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ChainComplexOperations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ChainComplexOperations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CharacteristicClasses	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CharacteristicClasses/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Chordal	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Chordal/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Classic	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Classic/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CodingTheory	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CodingTheory/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CohomCalg	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CohomCalg/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CoincidentRootLoci	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CoincidentRootLoci/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CompleteIntersectionResolutions	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CompleteIntersectionResolutions/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Complexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Complexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ConformalBlocks	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ConformalBlocks/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ConnectionMatrices	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ConnectionMatrices/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ConvexInterface	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ConvexInterface/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ConwayPolynomials	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ConwayPolynomials/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CorrespondenceScrolls	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CorrespondenceScrolls/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CotangentSchubert	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CotangentSchubert/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CpMackeyFunctors	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/CpMackeyFunctors/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Cremona	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Cremona/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Cyclotomic	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Cyclotomic/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/DGAlgebras	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/DGAlgebras/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/DecomposableSparseSystems	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/DecomposableSparseSystems/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Depth	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Depth/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/DeterminantalRepresentations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/DeterminantalRepresentations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/DiffAlg	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/DiffAlg/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Dmodules	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Dmodules/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EagonResolution	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EagonResolution/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EdgeIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EdgeIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EigenSolver	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EigenSolver/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Elimination	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Elimination/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EliminationMatrices	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EliminationMatrices/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EllipticCurves	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EllipticCurves/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EllipticIntegrals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EllipticIntegrals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EngineTests	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EngineTests/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EnumerationCurves	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EnumerationCurves/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EquivariantGB	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/EquivariantGB/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ExampleSystems	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ExampleSystems/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ExteriorExtensions	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ExteriorExtensions/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ExteriorIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ExteriorIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ExteriorModules	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ExteriorModules/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FGLM	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FGLM/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FastMinors	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FastMinors/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FiniteFittingIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FiniteFittingIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FirstPackage	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FirstPackage/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ForeignFunctions	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ForeignFunctions/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FormalGroupLaws	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FormalGroupLaws/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FourTiTwo	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FourTiTwo/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FourierMotzkin	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FourierMotzkin/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FrobeniusThresholds	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FrobeniusThresholds/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FunctionFieldDesingularization	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/FunctionFieldDesingularization/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GKMVarieties	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GKMVarieties/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GameTheory	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GameTheory/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GenericInitialIdeal	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GenericInitialIdeal/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GeometricDecomposability	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GeometricDecomposability/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GradedLieAlgebras	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GradedLieAlgebras/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GraphicalModels	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GraphicalModels/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GraphicalModelsMLE	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GraphicalModelsMLE/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Graphics	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Graphics/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Graphs	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Graphs/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GroebnerStrata	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GroebnerStrata/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GroebnerWalk	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/GroebnerWalk/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Hadamard	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Hadamard/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HigherCIOperators	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HigherCIOperators/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HighestWeights	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HighestWeights/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HodgeIntegrals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HodgeIntegrals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HolonomicSystems	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HolonomicSystems/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HomotopyLieAlgebra	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HomotopyLieAlgebra/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HyperplaneArrangements	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/HyperplaneArrangements/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/IncidenceCorrespondenceCohomology	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/IncidenceCorrespondenceCohomology/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/IntegerProgramming	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/IntegerProgramming/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/IntegralClosure	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/IntegralClosure/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/InvariantRing	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/InvariantRing/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/InverseSystems	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/InverseSystems/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/InvolutiveBases	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/InvolutiveBases/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Isomorphism	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Isomorphism/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/JSON	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/JSON/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/JSONRPC	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/JSONRPC/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Jets	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Jets/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/K3Carpets	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/K3Carpets/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/K3Surfaces	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/K3Surfaces/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Kronecker	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Kronecker/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/KustinMiller	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/KustinMiller/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LLLBases	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LLLBases/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LatticePolytopes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LatticePolytopes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LexIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LexIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LieAlgebraRepresentations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LieAlgebraRepresentations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LinearTruncations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LinearTruncations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LocalRings	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/LocalRings/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/M0nbar	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/M0nbar/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MCMApproximations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MCMApproximations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Macaulay2Doc	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Macaulay2Doc/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MapleInterface	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MapleInterface/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Markov	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Markov/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MatchingFields	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MatchingFields/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MatrixFactorizations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MatrixFactorizations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MatrixSchubert	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MatrixSchubert/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Matroids	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Matroids/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MergeTeX	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MergeTeX/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MinimalPrimes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MinimalPrimes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Miura	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Miura/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MixedMultiplicity	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MixedMultiplicity/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ModuleDeformations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ModuleDeformations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MonodromySolver	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MonodromySolver/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MonomialAlgebras	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MonomialAlgebras/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MonomialIntegerPrograms	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MonomialIntegerPrograms/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MonomialOrbits	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MonomialOrbits/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Msolve	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Msolve/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiGradedRationalMap	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiGradedRationalMap/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultigradedBGG	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultigradedBGG/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultigradedImplicitization	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultigradedImplicitization/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiplicitySequence	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiplicitySequence/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiplierIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiplierIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiplierIdealsDim2	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiplierIdealsDim2/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiprojectiveVarieties	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/MultiprojectiveVarieties/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NAGtypes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NAGtypes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NCAlgebra	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NCAlgebra/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Nauty	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Nauty/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NautyGraphs	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NautyGraphs/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NoetherNormalization	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NoetherNormalization/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NoetherianOperators	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NoetherianOperators/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NonPrincipalTestIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NonPrincipalTestIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NonminimalComplexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NonminimalComplexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NormalToricVarieties	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NormalToricVarieties/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Normaliz	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Normaliz/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericSolutions	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericSolutions/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalAlgebraicGeometry	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalAlgebraicGeometry/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalCertification	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalCertification/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalImplicitization	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalImplicitization/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalLinearAlgebra	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalLinearAlgebra/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalSchubertCalculus	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalSchubertCalculus/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalSemigroups	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/NumericalSemigroups/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OIGroebnerBases	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OIGroebnerBases/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OldChainComplexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OldChainComplexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OldPolyhedra	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OldPolyhedra/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OldToricVectorBundles	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OldToricVectorBundles/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OnlineLookup	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OnlineLookup/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OpenMath	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/OpenMath/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Oscillators	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Oscillators/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PHCpack	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PHCpack/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PackageCitations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PackageCitations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PackageTemplate	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PackageTemplate/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Parametrization	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Parametrization/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Parsing	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Parsing/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PathSignatures	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PathSignatures/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PencilsOfQuadrics	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PencilsOfQuadrics/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Permanents	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Permanents/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Permutations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Permutations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PhylogeneticTrees	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PhylogeneticTrees/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PieriMaps	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PieriMaps/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PlaneCurveLinearSeries	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PlaneCurveLinearSeries/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Points	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Points/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Polyhedra	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Polyhedra/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Polymake	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Polymake/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PolyominoIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PolyominoIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Posets	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Posets/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PositivityToricBundles	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PositivityToricBundles/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PrimaryDecomposition	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PrimaryDecomposition/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Probability	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Probability/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PruneComplex	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PruneComplex/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PseudomonomialPrimaryDecomposition	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PseudomonomialPrimaryDecomposition/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Pullback	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Pullback/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PushForward	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/PushForward/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Python	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Python/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/QthPower	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/QthPower/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/QuadraticIdealExamplesByRoos	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/QuadraticIdealExamplesByRoos/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Quasidegrees	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Quasidegrees/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/QuaternaryQuartics	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/QuaternaryQuartics/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/QuillenSuslin	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/QuillenSuslin/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RInterface	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RInterface/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomCanonicalCurves	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomCanonicalCurves/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomComplexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomComplexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomCurves	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomCurves/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomCurvesOverVerySmallFiniteFields	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomCurvesOverVerySmallFiniteFields/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomGenus14Curves	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomGenus14Curves/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomMonomialIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomMonomialIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomObjects	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomObjects/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomPlaneCurves	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomPlaneCurves/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomPoints	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomPoints/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomSpaceCurves	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RandomSpaceCurves/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RationalMaps	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RationalMaps/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RationalPoints	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RationalPoints/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RationalPoints2	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RationalPoints2/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ReactionNetworks	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ReactionNetworks/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RealRoots	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RealRoots/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ReesAlgebra	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ReesAlgebra/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ReflexivePolytopesDB	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ReflexivePolytopesDB/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Regularity	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Regularity/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RelativeCanonicalResolution	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RelativeCanonicalResolution/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ResLengthThree	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ResLengthThree/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ResidualIntersections	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ResidualIntersections/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ResolutionsOfStanleyReisnerRings	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ResolutionsOfStanleyReisnerRings/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Resultants	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Resultants/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RunExternalM2	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/RunExternalM2/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SCMAlgebras	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SCMAlgebras/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SCSCP	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SCSCP/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SLPexpressions	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SLPexpressions/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SLnEquivariantMatrices	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SLnEquivariantMatrices/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SRdeformations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SRdeformations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SVDComplexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SVDComplexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SagbiGbDetection	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SagbiGbDetection/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Saturation	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Saturation/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Schubert2	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Schubert2/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SchurComplexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SchurComplexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SchurFunctors	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SchurFunctors/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SchurRings	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SchurRings/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SchurVeronese	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SchurVeronese/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SectionRing	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SectionRing/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SegreClasses	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SegreClasses/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SemidefiniteProgramming	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SemidefiniteProgramming/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Seminormalization	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Seminormalization/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Serialization	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Serialization/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SimpleDoc	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SimpleDoc/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SimplicialComplexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SimplicialComplexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SimplicialDecomposability	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SimplicialDecomposability/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SimplicialPosets	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SimplicialPosets/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SlackIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SlackIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SpaceCurves	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SpaceCurves/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SparseResultants	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SparseResultants/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SpechtModule	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SpechtModule/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SpecialFanoFourfolds	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SpecialFanoFourfolds/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SpectralSequences	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SpectralSequences/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/StatGraphs	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/StatGraphs/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/StatePolytope	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/StatePolytope/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/StronglyStableIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/StronglyStableIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Style	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Style/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SubalgebraBases	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SubalgebraBases/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SumsOfSquares	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SumsOfSquares/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SuperLinearAlgebra	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SuperLinearAlgebra/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SwitchingFields	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SwitchingFields/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SymbolicPowers	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SymbolicPowers/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SymmetricPolynomials	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/SymmetricPolynomials/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TSpreadIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TSpreadIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Tableaux	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Tableaux/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TangentCone	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TangentCone/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TateOnProducts	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TateOnProducts/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TensorComplexes	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TensorComplexes/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TerraciniLoci	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TerraciniLoci/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TestIdeals	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TestIdeals/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Text	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Text/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ThinSincereQuivers	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ThinSincereQuivers/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ThreadedGB	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ThreadedGB/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Topcom	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Topcom/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TorAlgebra	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TorAlgebra/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ToricHigherDirectImages	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ToricHigherDirectImages/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ToricInvariants	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ToricInvariants/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ToricTopology	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ToricTopology/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ToricVectorBundles	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/ToricVectorBundles/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TriangularSets	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TriangularSets/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Triangulations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Triangulations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Triplets	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Triplets/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Tropical	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Tropical/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TropicalToric	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/TropicalToric/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Truncations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Truncations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Units	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Units/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VNumber	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VNumber/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Valuations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Valuations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Varieties	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Varieties/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VectorFields	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VectorFields/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VectorGraphics	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VectorGraphics/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VersalDeformations	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VersalDeformations/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VirtualResolutions	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/VirtualResolutions/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Visualize	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/Visualize/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/WeilDivisors	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/WeilDivisors/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/WeylAlgebras	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/WeylAlgebras/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/WeylGroups	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/WeylGroups/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/WhitneyStratifications	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/WhitneyStratifications/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/XML	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/XML/	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/gfanInterface	newfstatat	ok		1
+doc	/usr/share/doc/Macaulay2/gfanInterface/	newfstatat	ok		1
+other	/usr/share/singular/factory/gftables/961	newfstatat	ok		1
+cwd	<cwd>	newfstatat	ok		6
+cwd	<cwd>/currentString	readlink	ENOENT		1
+not-a-path	\n   Key\n     FastNonminimal\n     [resolution, FastNonmini...	newfstatat	ENAMETOOLONG		2
+not-a-path	\n  Key\n     simpleDocFrob\n    (simpleDocFrob, ZZ, Matrix)...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n    (poincare, ChainComplex)\n  Headline\n   ...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n    (regularity, ChainComplex)\n  Headline\n ...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n    OldChainComplexes\n    \"chain complexes\...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n    Saturation\n  Headline\n    ideal and sub...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n    annihilator\n   (annihilator, Ideal)\n   ...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n    saturate\n   (saturate, Ideal)\n   (satur...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n   (Hom, Module, ChainComplex)\n   (Hom, Chai...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n   (betti, GradedModule)\n   (betti, ChainCom...	newfstatat	ENAMETOOLONG		2
+not-a-path	\nNode\n  Key\n-- return an ideal\n    (quotient, Module, Mo...	newfstatat	ENAMETOOLONG		2

@@ -1,0 +1,13 @@
+(local-assign 0 0 1) ;
+(global-assign b 2)
+(global-assign f (function restargs: false numparms: 0 framesize: 0 (sequence (local-fetch 0 0) (global-fetch b))))
+  frame
+(global-assign g (function restargs: false numparms: 0 framesize: 0 (function restargs: false numparms: 0 framesize: 0 (local-assign 0 0 3))))
+  frame
+  frame
+(global-assign h (function restargs: true numparms: 1 framesize: 1 (sequence (local-fetch 0 0) (local-fetch 0 1))))
+  frame x
+(local-assign 1 0 (2-OP + (local-fetch 1 0) 1))
+  warning 7:0: local declaration of a shields variable with same name
+(global-fetch f)
+file frame a a

@@ -1,0 +1,24 @@
+(3-OP = (global-fetch x) 0 1)
+(3-OP = (global-fetch x) (global y) 2)
+(OP = (global _) (global-fetch x) 0 1)
+(OP = (global _) (global-fetch M) (sequence 1 2) 3)
+(OP = (global SPACE) (global-fetch T) (global-fetch U) 1)
+(3-OP = (global -) (global-fetch T) 1)
+(3-OP = (global !) (global-fetch T) 1)
+(OP := (global +) (global-fetch T) (global-fetch U) (global-fetch f))
+(3-OP := (global -) (global-fetch T) (global-fetch f))
+(3-OP := (global !) (global-fetch T) (global-fetch f))
+(OP := (global SPACE) (global-fetch T) (global-fetch U) (global-fetch f))
+(2-OP NewMethod (global-fetch T) (global-fetch f))
+(3-OP NewOfMethod (global-fetch T) (global-fetch U) (global-fetch f))
+(3-OP NewFromMethod (global-fetch T) (global-fetch V) (global-fetch f))
+(OP NewOfFromMethod (global-fetch T) (global-fetch U) (global-fetch V) (global-fetch f))
+(augmented-assign += (global-fetch x) 1)
+(augmented-assign -= (2-OP # (global-fetch x) 0) 1)
+(local-assign 0 0 0) ;
+(augmented-assign <<= (local-fetch 0 0) 2)
+(global-assign k (function restargs: false numparms: 0 framesize: 0 (sequence (2-OP . (global-fetch T) (global k)) (2-OP .? (global-fetch T) (global k)) (3-OP = (global-fetch T) (global k) 1))))
+  frame
+(function restargs: true numparms: 1 framesize: 1 (1-OP ~ (local-fetch 0 0)))
+  frame x
+file frame y

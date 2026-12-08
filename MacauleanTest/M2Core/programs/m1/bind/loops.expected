@@ -1,0 +1,12 @@
+(global-assign f (function restargs: true numparms: 1 framesize: 1 (for framesize: 2 in: (null) from: (local-fetch 0 0) to: (2-OP + (local-fetch 0 0) 1) when: (null) list: (null) do: (semi (local-assign 1 0 (local-fetch 0 0)) (global-assign k (local-fetch 1 0))))))
+  frame n
+  frame i j
+(global-assign g (function restargs: true numparms: 1 framesize: 1 (for framesize: 2 in: (local-fetch 0 0) from: (null) to: (null) when: (2-OP < (local-fetch 0 0) 1) list: (local-fetch 0 0) do: (sequence (local-fetch 0 0) (local-assign 1 0 (local-fetch 0 0))))))
+  frame i
+  frame i n
+(global-assign h (function restargs: false numparms: 0 framesize: 0 (for framesize: 1 in: (null) from: (null) to: 3 when: (null) list: (for framesize: 1 in: (null) from: (null) to: (local-fetch 0 0) when: (null) list: (sequence (local-fetch 0 1) (local-fetch 0 0)) do: (null)) do: (null))))
+  frame
+  frame i
+  frame j
+(global-assign m (function restargs: false numparms: 0 framesize: 3 (semi (while (2-OP < (local-assign 0 0 0) 1) do: (local-assign 1 0 1)) (new (global-fetch T) from: (local-assign 2 0 2)) (sequence (local-fetch 0 0) (local-fetch 1 0) (local-fetch 2 0)))))
+  frame a b c

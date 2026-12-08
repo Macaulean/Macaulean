@@ -1,0 +1,2 @@
+(global-assign a 1)
+bind error 2:7: duplicate symbol in parameter list: x

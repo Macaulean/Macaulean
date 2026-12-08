@@ -1,0 +1,2 @@
+(= a 1)
+error 3:1: missing semicolon or comma on previous line?

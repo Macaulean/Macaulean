@@ -1,0 +1,2 @@
+(adj print 1) ;
+error 1:8: syntax error at ';'

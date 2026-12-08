@@ -1,0 +1,1136 @@
+!	Keyword	protected
+!=	Keyword	protected
+#	Keyword	protected
+#?	Keyword	protected
+%	Keyword	protected
+%=	Keyword	protected
+&	Keyword	protected
+&=	Keyword	protected
+(	Keyword	protected
+(*)	Keyword	protected
+)	Keyword	protected
+*	Keyword	protected
+**	Keyword	protected
+**=	Keyword	protected
+*=	Keyword	protected
++	Keyword	protected
+++	Keyword	protected
+++=	Keyword	protected
++=	Keyword	protected
+,	Keyword	protected
+-	Keyword	protected
+-*end of cell*-	Keyword	protected
+-*end of file*-	Keyword	protected
+-=	Keyword	protected
+->	Keyword	protected
+.	Keyword	protected
+..	Keyword	protected
+..<	Keyword	protected
+..<=	Keyword	protected
+..=	Keyword	protected
+.?	Keyword	protected
+/	Keyword	protected
+//	Keyword	protected
+//=	Keyword	protected
+/=	Keyword	protected
+:	Keyword	protected
+:=	Keyword	protected
+;	Keyword	protected
+<	Keyword	protected
+<-	Keyword	protected
+<<	Keyword	protected
+<<=	Keyword	protected
+<=	Keyword	protected
+<==	Keyword	protected
+<===	Keyword	protected
+<==>	Keyword	protected
+<==>=	Keyword	protected
+<|	Keyword	protected
+=	Keyword	protected
+=!=	Keyword	protected
+==	Keyword	protected
+===	Keyword	protected
+===>	Keyword	protected
+===>=	Keyword	protected
+==>	Keyword	protected
+==>=	Keyword	protected
+=>	Keyword	protected
+>	Keyword	protected
+>=	Keyword	protected
+>>	Keyword	protected
+>>=	Keyword	protected
+?	Keyword	protected
+??	Keyword	protected
+??=	Keyword	protected
+@	Keyword	protected
+@=	Keyword	protected
+@@	Keyword	protected
+@@=	Keyword	protected
+@@?	Keyword	protected
+@@?=	Keyword	protected
+AfterEval	unbound	protected
+AfterNoPrint	unbound	protected
+AfterPrint	unbound	protected
+AngleBarList	Type	protected
+ArgQ	unbound	
+Array	Type	protected
+AtomicInt	Type	protected
+Attributes	MutableHashTable	
+BasicList	Type	protected
+BeforeEval	unbound	protected
+BeforePrint	unbound	protected
+BesselJ	CompiledFunction	
+BesselY	CompiledFunction	
+Beta	CompiledFunction	
+BinaryPowerMethod	CompiledFunction	protected
+Boolean	Type	protected
+CC	InexactFieldFamily	protected
+CacheTable	Type	protected
+CompiledFunction	Type	protected
+CompiledFunctionBody	Type	protected
+CompiledFunctionClosure	Type	protected
+ConstantII	CompiledFunction	protected
+Database	Type	protected
+Dictionary	Type	protected
+Digamma	CompiledFunction	
+Down	unbound	protected
+File	Type	protected
+FileOutputSyncState	Type	protected
+FilePosition	Type	protected
+Function	Type	protected
+FunctionBody	Type	protected
+FunctionClosure	Type	protected
+GCstats	CompiledFunction	protected
+GRevLex	unbound	protected
+GRevLexSmall	unbound	protected
+GRevLexTiny	unbound	protected
+Gamma	CompiledFunction	
+GlobalAssignHook	unbound	protected
+GlobalDictionary	Type	protected
+GlobalReleaseHook	unbound	protected
+GroupLex	unbound	protected
+GroupRevLex	unbound	protected
+HashTable	Type	protected
+InexactFieldFamily	Type	protected
+InexactNumber	Type	protected
+InputContinuationPrompt	unbound	protected
+InputPrompt	unbound	protected
+InverseMethod	unbound	protected
+Keyword	Type	protected
+Layout	HashTable	
+Lex	unbound	protected
+LexSmall	unbound	protected
+LexTiny	unbound	protected
+LibxmlAttribute	Type	protected
+LibxmlNode	Type	protected
+List	Type	protected
+LocalDictionary	Type	protected
+Manipulator	Type	
+MutableHashTable	Type	protected
+MutableList	Type	protected
+MysqlConnection	Type	protected
+MysqlField	Type	protected
+MysqlResult	Type	protected
+NCLex	unbound	protected
+Net	Type	protected
+NetFile	Type	protected
+NewFromMethod	unbound	protected
+NewMethod	unbound	protected
+NewOfFromMethod	unbound	protected
+NewOfMethod	unbound	protected
+NoPrint	unbound	protected
+Nothing	Type	protected
+Number	Type	protected
+Option	Type	protected
+OptionTable	Type	protected
+PackageDictionary	GlobalDictionary	
+Pointer	Type	protected
+Position	unbound	protected
+Print	unbound	protected
+PrintNames	unbound	protected
+PrintNet	unbound	protected
+ProfileTable	Tally	protected
+Pseudocode	Type	protected
+PseudocodeClosure	Type	protected
+PythonObject	Type	protected
+QQ	Ring	protected
+RR	InexactFieldFamily	protected
+RRi	InexactFieldFamily	protected
+RawComputation	Type	protected
+RawFreeModule	Type	protected
+RawHomotopy	Type	protected
+RawMatrix	Type	protected
+RawMonoid	Type	protected
+RawMonomial	Type	protected
+RawMonomialIdeal	Type	protected
+RawMonomialOrdering	Type	protected
+RawMutableComplex	Type	protected
+RawMutableMatrix	Type	protected
+RawObject	Type	protected
+RawPathTracker	Type	protected
+RawPointArray	Type	protected
+RawRing	Type	protected
+RawRingElement	Type	protected
+RawRingMap	Type	protected
+RawSLEvaluator	Type	protected
+RawSLProgram	Type	protected
+RawStraightLineProgram	Type	protected
+RegexFlags	HashTable	protected
+RevLex	unbound	protected
+ReverseDictionary	unbound	protected
+Ring	Type	protected
+RingElement	Type	protected
+RingFamily	Type	protected
+RobustPrintMethod	unbound	protected
+SPACE	Keyword	protected
+Sequence	Type	protected
+Set	Type	protected
+SetCaptureErr	unbound	
+SetUlimit	unbound	
+SimplePowerMethod	CompiledFunction	protected
+Standard	unbound	protected
+StopIteration	unbound	protected
+String	Type	protected
+Symbol	Type	protected
+SymbolBody	Type	protected
+TEST	Keyword	protected
+Tally	Type	protected
+Task	Type	protected
+TeXmacs	unbound	
+TeXmacsBegin	String	
+TeXmacsEnd	String	
+TeXmacsEvaluate	unbound	protected
+Thing	Type	protected
+Time	Type	protected
+Type	Type	protected
+Up	unbound	protected
+VirtualTally	Type	protected
+VisibleList	Type	protected
+WebApp	unbound	
+Weights	unbound	protected
+ZZ	Ring	protected
+[	Keyword	protected
+\	Keyword	protected
+\=	Keyword	protected
+\\	Keyword	protected
+\\=	Keyword	protected
+]	Keyword	protected
+^	Keyword	protected
+^!	Keyword	protected
+^*	Keyword	protected
+^**	Keyword	protected
+^**=	Keyword	protected
+^<	Keyword	protected
+^<=	Keyword	protected
+^=	Keyword	protected
+^>	Keyword	protected
+^>=	Keyword	protected
+^^	Keyword	protected
+^^=	Keyword	protected
+^~	Keyword	protected
+_	Keyword	protected
+_!	Keyword	protected
+_*	Keyword	protected
+_<	Keyword	protected
+_<=	Keyword	protected
+_=	Keyword	protected
+_>	Keyword	protected
+_>=	Keyword	protected
+_~	Keyword	protected
+abs0	CompiledFunction	protected
+acos	CompiledFunction	
+addCancelTask	CompiledFunction	protected
+addDependencyTask	CompiledFunction	protected
+addEndFunction	FunctionClosure	
+addStartFunction	FunctionClosure	
+addStartTask	CompiledFunction	protected
+addTest	Nothing	
+agm	CompiledFunction	
+alarm	CompiledFunction	protected
+allowLocalCreation	CompiledFunction	protected
+allowableThreads	ZZ	
+ancestor	CompiledFunction	protected
+and	Keyword	protected
+any	CompiledFunction	protected
+append	CompiledFunction	protected
+appendHistory	CompiledFunction	protected
+applicationDirectory	FunctionClosure	
+applicationDirectorySuffix	String	
+apply	CompiledFunction	protected
+applyIterator	Nothing	
+applyKeys	CompiledFunction	protected
+applyPairs	CompiledFunction	protected
+applyValues	CompiledFunction	protected
+argumentMode	unbound	
+ascii	CompiledFunction	protected
+asin	CompiledFunction	
+assert'	FunctionClosure	
+atEndOfFile	CompiledFunction	protected
+atan	CompiledFunction	
+atan2	CompiledFunction	
+atomicCompareExchange	CompiledFunction	protected
+atomicExchange	CompiledFunction	protected
+atomicStore	CompiledFunction	protected
+augmentedAssignmentOperators	Sequence	protected
+backtrace	Boolean	
+basictype	CompiledFunction	protected
+bindir	String	
+binomial0	CompiledFunction	protected
+bitnotfun	CompiledFunction	protected
+bitxorfun	CompiledFunction	protected
+break	Keyword	protected
+breakpoint	Keyword	protected
+buckets	CompiledFunction	protected
+cRRi0	CompiledFunction	protected
+cancelTask	CompiledFunction	protected
+capture	CompiledFunction	
+catch	Keyword	protected
+changeBase0	CompiledFunction	protected
+changeDirectory	CompiledFunction	protected
+characters	CompiledFunction	protected
+checkAllPackages	unbound	
+class	CompiledFunction	protected
+clearEcho	CompiledFunction	protected
+close	Manipulator	
+closeIn	Manipulator	
+closeOut	Manipulator	
+collectGarbage	CompiledFunction	protected
+combine	CompiledFunction	protected
+commandInterpreter	CompiledFunction	protected
+commandLine	List	protected
+concatPath	FunctionClosure	
+concatenate	CompiledFunction	protected
+connectionCount	CompiledFunction	protected
+continue	Keyword	protected
+copy	CompiledFunction	protected
+coredir	String	
+corepath	List	
+cos	CompiledFunction	
+cosh	CompiledFunction	
+cot	CompiledFunction	
+coth	CompiledFunction	
+cpuTime	CompiledFunction	protected
+createTask	CompiledFunction	protected
+csc	CompiledFunction	
+csch	CompiledFunction	
+current	Nothing	
+currentColumnNumber	CompiledFunction	protected
+currentDirectory	CompiledFunction	protected
+currentFileDirectory	String	
+currentFileName	String	
+currentLayout	HashTable	
+currentPrompts	FunctionClosure	
+currentRowNumber	CompiledFunction	protected
+currentString	Nothing	
+currentTime	CompiledFunction	protected
+debug	unbound	
+debugLevel	Keyword	protected
+debugWarningHashcode	Nothing	
+debuggerHook	Nothing	
+debuggingMode	Keyword	protected
+deepSplice	CompiledFunction	protected
+defaultMode	unbound	
+defaultPrecision	ZZ	
+denominator	CompiledFunction	protected
+describePath	FunctionClosure	
+diameter	CompiledFunction	
+dictionaryPath	List	
+difference	CompiledFunction	protected
+dillyDally	CompiledFunction	protected
+disassemble	CompiledFunction	protected
+dlopen	CompiledFunction	protected
+dlsym	CompiledFunction	protected
+do	Keyword	protected
+drop	CompiledFunction	protected
+dumpNodes	CompiledFunction	protected
+eRRi0	CompiledFunction	protected
+echoOff	CompiledFunction	protected
+echoOn	CompiledFunction	protected
+eint	CompiledFunction	
+elapsedTime	Keyword	protected
+elapsedTiming	Keyword	protected
+else	Keyword	protected
+end	unbound	protected
+endFunctions	List	
+endl	Manipulator	
+engineDebugLevel	Keyword	protected
+engineMemory	CompiledFunction	protected
+environment	List	protected
+erase	CompiledFunction	protected
+erf	CompiledFunction	
+erfc	CompiledFunction	
+error	CompiledFunction	
+errorDepth	ZZ	
+examine	CompiledFunction	protected
+exec	CompiledFunction	protected
+exit	FunctionClosure	
+exp	CompiledFunction	
+expm1	CompiledFunction	
+factorInteger	CompiledFunction	protected
+factorial	CompiledFunction	protected
+false	Boolean	protected
+ffiCall	CompiledFunction	protected
+ffiFunctionPointerAddress	CompiledFunction	protected
+ffiGetStructOffsets	CompiledFunction	protected
+ffiIntegerAddress	CompiledFunction	protected
+ffiIntegerType	CompiledFunction	protected
+ffiIntegerValue	CompiledFunction	protected
+ffiPointerAddress	CompiledFunction	protected
+ffiPointerType	Pointer	protected
+ffiPointerValue	CompiledFunction	protected
+ffiPrepCif	CompiledFunction	protected
+ffiPrepCifVar	CompiledFunction	protected
+ffiRealAddress	CompiledFunction	protected
+ffiRealType	CompiledFunction	protected
+ffiRealValue	CompiledFunction	protected
+ffiStringValue	CompiledFunction	protected
+ffiStructAddress	CompiledFunction	protected
+ffiStructType	CompiledFunction	protected
+ffiTypeSize	CompiledFunction	protected
+ffiUnionType	CompiledFunction	protected
+ffiVoidType	Pointer	protected
+fileDictionaries	MutableHashTable	protected
+fileExecutable	CompiledFunction	protected
+fileExists	CompiledFunction	protected
+fileExitHooks	List	
+fileHeight	CompiledFunction	protected
+fileLength	CompiledFunction	protected
+fileMode	CompiledFunction	protected
+fileReadable	CompiledFunction	protected
+fileTime	CompiledFunction	protected
+fileWidth	CompiledFunction	protected
+fileWritable	CompiledFunction	protected
+filesLoaded	MutableHashTable	
+finalPrefix	String	
+first	FunctionClosure	
+firstkey	CompiledFunction	protected
+fixedBinaryOperators	Sequence	protected
+fixedPostfixOperators	Sequence	protected
+fixedPrefixOperators	Sequence	protected
+flagLookup	CompiledFunction	protected
+flatten	CompiledFunction	protected
+flexibleBinaryOperators	Sequence	protected
+flexiblePostfixOperators	Sequence	protected
+flexiblePrefixOperators	Sequence	protected
+floor0	CompiledFunction	protected
+flush	Manipulator	
+for	Keyword	protected
+fork	CompiledFunction	protected
+format	CompiledFunction	
+frame	CompiledFunction	protected
+frames	CompiledFunction	protected
+from	Keyword	protected
+fullCopyright	Boolean	
+functionBody	CompiledFunction	protected
+gbTrace	ZZ	
+gcIsVisible	CompiledFunction	protected
+gcd0	CompiledFunction	protected
+gcdCoefficients0	CompiledFunction	protected
+get	CompiledFunction	protected
+getAttribute	FunctionClosure	
+getAttributes	FunctionClosure	
+getGlobalSymbol	CompiledFunction	protected
+getHistory	CompiledFunction	protected
+getIOThreadMode	CompiledFunction	protected
+getMemory0	CompiledFunction	protected
+getNetFile	CompiledFunction	protected
+getParsing	CompiledFunction	protected
+getc	CompiledFunction	protected
+getenv	CompiledFunction	protected
+gitversion	HashTable	
+global	Keyword	protected
+globalAssign	FunctionClosure	
+globalAssignFunction	FunctionClosure	
+globalAssignment	FunctionClosure	
+globalAssignmentHooks	MutableHashTable	protected
+globalReleaseFunction	FunctionClosure	
+gotarg	FunctionClosure	
+groupID	CompiledFunction	protected
+handleInterrupts	Boolean	
+hasAnAttribute	FunctionClosure	
+hasAttribute	FunctionClosure	
+hash	CompiledFunction	protected
+hashTable	CompiledFunction	protected
+historyLength	CompiledFunction	protected
+homeDirectory	String	
+horizontalJoin	CompiledFunction	protected
+identity	CompiledFunction	protected
+if	Keyword	protected
+imaginaryPart0	CompiledFunction	protected
+in	Keyword	protected
+incomparable	unbound	protected
+initspam	CompiledFunction	protected
+installMethod	CompiledFunction	protected
+instance	CompiledFunction	protected
+internalDictionaryPathFunction	CompiledFunction	protected
+internalrsort	CompiledFunction	protected
+internalsort	CompiledFunction	protected
+interpreterDepth	ZZ	
+intersectRRi	CompiledFunction	protected
+inverseErf	CompiledFunction	
+inverseRegularizedBeta	CompiledFunction	
+inverseRegularizedGamma	CompiledFunction	
+isANumber	CompiledFunction	protected
+isAbsolutePath	FunctionClosure	
+isCanceled	CompiledFunction	protected
+isDirectory	CompiledFunction	protected
+isEmptyRRi	CompiledFunction	protected
+isFinite0	CompiledFunction	protected
+isFixedExecPath	FunctionClosure	
+isGlobalSymbol	CompiledFunction	protected
+isInfinite	CompiledFunction	
+isInputFile	CompiledFunction	protected
+isListener	CompiledFunction	protected
+isMutable	CompiledFunction	protected
+isOpen	CompiledFunction	protected
+isOutputFile	CompiledFunction	protected
+isReady	CompiledFunction	protected
+isRegularFile	CompiledFunction	protected
+isStablePath	FunctionClosure	
+iterator	Nothing	
+join	CompiledFunction	protected
+joinIterators	Nothing	
+keys	CompiledFunction	protected
+kill	CompiledFunction	protected
+last	FunctionClosure	
+left	CompiledFunction	protected
+lgamma	CompiledFunction	protected
+limitFiles	CompiledFunction	protected
+limitProcesses	CompiledFunction	protected
+lineNumber	ZZ	
+lines	FunctionClosure	
+linkFile	CompiledFunction	protected
+list	Keyword	protected
+load	unbound	
+loadCore	FunctionClosure	
+loadDepth	Keyword	protected
+loadedFiles	MutableHashTable	
+local	Keyword	protected
+localDictionaries	CompiledFunction	protected
+locate	CompiledFunction	
+log	CompiledFunction	
+log1p	CompiledFunction	
+lookup	CompiledFunction	protected
+lookupCount	CompiledFunction	protected
+markLoaded	FunctionClosure	
+match	FunctionClosure	
+maxAllowableThreads	ZZ	
+maxExponent	ZZ	protected
+merge	CompiledFunction	protected
+mergePairs	CompiledFunction	protected
+midpoint	CompiledFunction	protected
+minExponent	ZZ	protected
+mingle	CompiledFunction	protected
+minimizeFilename	CompiledFunction	protected
+minus	CompiledFunction	protected
+mkdir	CompiledFunction	protected
+mpfrConstantCatalan	CompiledFunction	protected
+mpfrConstantEuler	CompiledFunction	protected
+mysqlDebug	CompiledFunction	protected
+mysqlFetchField	CompiledFunction	protected
+mysqlFetchRow	CompiledFunction	protected
+mysqlGetHostInfo	CompiledFunction	protected
+mysqlGetServerInfo	CompiledFunction	protected
+mysqlGetServerVersion	CompiledFunction	protected
+mysqlInfo	CompiledFunction	protected
+mysqlListDbs	CompiledFunction	protected
+mysqlListFields	CompiledFunction	protected
+mysqlNextResult	CompiledFunction	protected
+mysqlPing	CompiledFunction	protected
+mysqlQuery	CompiledFunction	protected
+mysqlRealConnect	CompiledFunction	protected
+mysqlRealQuery	CompiledFunction	protected
+mysqlStoreResult	CompiledFunction	protected
+mysqlUseResult	CompiledFunction	protected
+nanosleep	CompiledFunction	protected
+netDepth	CompiledFunction	protected
+netHeight	CompiledFunction	protected
+netWidth	CompiledFunction	protected
+new	Keyword	protected
+newClass	CompiledFunction	protected
+newNetFile	CompiledFunction	protected
+newline	String	protected
+newmethod1	CompiledFunction	protected
+newmethod1234c	CompiledFunction	protected
+next	Nothing	
+nextPrime0	CompiledFunction	protected
+nextkey	CompiledFunction	protected
+noPrompts	FunctionClosure	
+nobanner	Boolean	
+nocore	Boolean	
+noinitfile	Boolean	
+normalPrompts	FunctionClosure	
+not	Keyword	protected
+notify	Boolean	
+null	Nothing	protected
+nullPointer	Pointer	protected
+nullaryMethods	MutableHashTable	protected
+numTBBThreads	ZZ	
+numerator	CompiledFunction	protected
+numericalAlgebraicGeometryTrace	ZZ	
+numparms	CompiledFunction	protected
+objectType	CompiledFunction	protected
+of	Keyword	protected
+openDatabase	CompiledFunction	protected
+openDatabaseOut	CompiledFunction	protected
+openFiles	CompiledFunction	protected
+openIn	CompiledFunction	protected
+openInOut	CompiledFunction	protected
+openListener	CompiledFunction	protected
+openOut	CompiledFunction	protected
+openOutAppend	CompiledFunction	protected
+operatorNames	Sequence	protected
+or	Keyword	protected
+override	CompiledFunction	protected
+pack	CompiledFunction	
+pairs	CompiledFunction	protected
+pairsIterator	Nothing	
+parent	CompiledFunction	protected
+partsRR	CompiledFunction	protected
+path	List	
+pi0	CompiledFunction	protected
+piRRi0	CompiledFunction	protected
+pkgpath	List	
+plus	CompiledFunction	protected
+power	CompiledFunction	protected
+powermod	CompiledFunction	protected
+precision0	CompiledFunction	protected
+prefixDirectory	String	
+prefixPath	List	
+prepend	CompiledFunction	protected
+printString	CompiledFunction	protected
+printWidth	ZZ	
+printerr	FunctionClosure	
+printingAccuracy	ZZ	
+printingLeadLimit	ZZ	
+printingPrecision	ZZ	
+printingSeparator	String	
+printingTrailLimit	ZZ	
+processID	CompiledFunction	protected
+profile	Keyword	protected
+protect	CompiledFunction	protected
+pseudocode	CompiledFunction	protected
+pythonComplexFromDoubles	CompiledFunction	protected
+pythonDictNew	CompiledFunction	protected
+pythonDictSetItem	CompiledFunction	protected
+pythonEvalGetBuiltins	CompiledFunction	protected
+pythonFalse	PythonObject	protected
+pythonFloatAsDouble	CompiledFunction	protected
+pythonFloatFromDouble	CompiledFunction	protected
+pythonImportImportModule	CompiledFunction	protected
+pythonInitialize	CompiledFunction	protected
+pythonListNew	CompiledFunction	protected
+pythonListSetItem	CompiledFunction	protected
+pythonLongAsLong	CompiledFunction	protected
+pythonLongFromLong	CompiledFunction	protected
+pythonMain	CompiledFunction	protected
+pythonNone	PythonObject	protected
+pythonObjectCall	CompiledFunction	protected
+pythonObjectGetAttrString	CompiledFunction	protected
+pythonObjectHasAttrString	CompiledFunction	protected
+pythonObjectIsTrue	CompiledFunction	protected
+pythonObjectSetAttrString	CompiledFunction	protected
+pythonObjectStr	CompiledFunction	protected
+pythonRunStringEval	CompiledFunction	protected
+pythonRunStringFile	CompiledFunction	protected
+pythonSetNew	CompiledFunction	protected
+pythonTrue	PythonObject	protected
+pythonTupleNew	CompiledFunction	protected
+pythonUnicodeAsUTF8	CompiledFunction	protected
+pythonUnicodeFromString	CompiledFunction	protected
+pythonWrapM2Function	CompiledFunction	protected
+raise	CompiledFunction	protected
+randomHeight	ZZ	
+randomSeed	ZZ	
+randomint	CompiledFunction	protected
+rawARingGaloisField	CompiledFunction	protected
+rawARingGaloisField1	CompiledFunction	protected
+rawARingGaloisFieldFlintBig	CompiledFunction	protected
+rawARingGaloisFieldFlintZech	CompiledFunction	protected
+rawARingQQFlint	CompiledFunction	protected
+rawARingTower	CompiledFunction	protected
+rawARingTowerAdjoinVariables	CompiledFunction	protected
+rawARingTowerQuotient	CompiledFunction	protected
+rawARingZZFlint	CompiledFunction	protected
+rawARingZZp	CompiledFunction	protected
+rawARingZZpFlint	CompiledFunction	protected
+rawAlexanderDual	CompiledFunction	protected
+rawAmbientRing	CompiledFunction	protected
+rawAntipode	CompiledFunction	protected
+rawAssociateDivisor	CompiledFunction	protected
+rawBIBasis	CompiledFunction	protected
+rawBasis	CompiledFunction	protected
+rawCC	CompiledFunction	protected
+rawCharSeries	CompiledFunction	protected
+rawCharacteristic	CompiledFunction	protected
+rawClean	CompiledFunction	protected
+rawCodimension	CompiledFunction	protected
+rawCoefficient	CompiledFunction	protected
+rawCoefficients	CompiledFunction	protected
+rawColon	CompiledFunction	protected
+rawColumnDotProduct	CompiledFunction	protected
+rawCompare	CompiledFunction	protected
+rawCompareMonomial	CompiledFunction	protected
+rawCompiledSLEvaluator	CompiledFunction	protected
+rawConcat	CompiledFunction	protected
+rawContent	CompiledFunction	protected
+rawConvolve	CompiledFunction	protected
+rawConwayPolynomial	CompiledFunction	protected
+rawDeclareField	CompiledFunction	protected
+rawDegree	CompiledFunction	protected
+rawDeleteColumns	CompiledFunction	protected
+rawDeleteRows	CompiledFunction	protected
+rawDenominator	CompiledFunction	protected
+rawDenominatorRing	CompiledFunction	protected
+rawDiff	CompiledFunction	protected
+rawDirectSum	CompiledFunction	protected
+rawDiscreteLog	CompiledFunction	protected
+rawDivMod	CompiledFunction	protected
+rawDivideByVariable	CompiledFunction	protected
+rawDual	CompiledFunction	protected
+rawEigenvalues	CompiledFunction	protected
+rawEigenvectors	CompiledFunction	protected
+rawEliminateVariables	CompiledFunction	protected
+rawEvaluateSLP	CompiledFunction	protected
+rawExtendedGCD	CompiledFunction	protected
+rawExtensionDegree	CompiledFunction	protected
+rawExteriorPower	CompiledFunction	protected
+rawFFLU	CompiledFunction	protected
+rawFactor	CompiledFunction	protected
+rawFareyApproximation	CompiledFunction	protected
+rawFlip	CompiledFunction	protected
+rawFourierMotzkin	CompiledFunction	protected
+rawFraction	CompiledFunction	protected
+rawFractionRing	CompiledFunction	protected
+rawFreeModule	CompiledFunction	protected
+rawFromNumber	CompiledFunction	protected
+rawGB	CompiledFunction	protected
+rawGBBetti	CompiledFunction	protected
+rawGBChangeOfBasis	CompiledFunction	protected
+rawGBContains	CompiledFunction	protected
+rawGBForce	CompiledFunction	protected
+rawGBGetLeadTerms	CompiledFunction	protected
+rawGBGetMatrix	CompiledFunction	protected
+rawGBGetParallelLeadTerms	CompiledFunction	protected
+rawGBMatrixLift	CompiledFunction	protected
+rawGBMatrixRemainder	CompiledFunction	protected
+rawGBMinimalGenerators	CompiledFunction	protected
+rawGBSetHilbertFunction	CompiledFunction	protected
+rawGBSetStop	CompiledFunction	protected
+rawGBSyzygies	CompiledFunction	protected
+rawGCD	CompiledFunction	protected
+rawGaloisField	CompiledFunction	protected
+rawGbBoolean	CompiledFunction	protected
+rawGetAllSolutionsPT	CompiledFunction	protected
+rawGetMatrixEntry	CompiledFunction	protected
+rawGetNonUnit	CompiledFunction	protected
+rawGetPart	CompiledFunction	protected
+rawGetParts	CompiledFunction	protected
+rawGetSchreyer	CompiledFunction	protected
+rawGetSolutionLastTvaluePT	CompiledFunction	protected
+rawGetSolutionPT	CompiledFunction	protected
+rawGetSolutionRcondPT	CompiledFunction	protected
+rawGetSolutionStatusPT	CompiledFunction	protected
+rawGetSolutionStepsPT	CompiledFunction	protected
+rawGetSubmatrix	CompiledFunction	protected
+rawGetTerms	CompiledFunction	protected
+rawHermiteNormalForm	CompiledFunction	protected
+rawHilbert	CompiledFunction	protected
+rawHilbertBasis	CompiledFunction	protected
+rawHomogenize	CompiledFunction	protected
+rawHomotopy	CompiledFunction	protected
+rawHomotopyTrack	CompiledFunction	protected
+rawIdealReorder	CompiledFunction	protected
+rawIdentity	CompiledFunction	protected
+rawIndexIfVariable	CompiledFunction	protected
+rawIndices	CompiledFunction	protected
+rawInitial	CompiledFunction	protected
+rawInsertColumns	CompiledFunction	protected
+rawInsertRows	CompiledFunction	protected
+rawIntersect	CompiledFunction	protected
+rawInverse	CompiledFunction	protected
+rawIsDense	CompiledFunction	protected
+rawIsEqual	CompiledFunction	protected
+rawIsField	CompiledFunction	protected
+rawIsHomogeneous	CompiledFunction	protected
+rawIsLocalUnit	CompiledFunction	protected
+rawIsStronglyStable	CompiledFunction	protected
+rawIsZero	CompiledFunction	protected
+rawKeepVariables	CompiledFunction	protected
+rawKernelOfGB	CompiledFunction	protected
+rawKoszul	CompiledFunction	protected
+rawKoszulMonomials	CompiledFunction	protected
+rawLCM	CompiledFunction	protected
+rawLLL	CompiledFunction	protected
+rawLU	CompiledFunction	protected
+rawLUincremental	CompiledFunction	protected
+rawLaunchPT	CompiledFunction	protected
+rawLeadCoefficient	CompiledFunction	protected
+rawLeadMonomial	CompiledFunction	protected
+rawLeastSquares	CompiledFunction	protected
+rawLift	CompiledFunction	protected
+rawLiftLocalMatrix	CompiledFunction	protected
+rawLinAlgAddMult	CompiledFunction	protected
+rawLinAlgCharPoly	CompiledFunction	protected
+rawLinAlgDeterminant	CompiledFunction	protected
+rawLinAlgInverse	CompiledFunction	protected
+rawLinAlgMinPoly	CompiledFunction	protected
+rawLinAlgMult	CompiledFunction	protected
+rawLinAlgNullSpace	CompiledFunction	protected
+rawLinAlgRREF	CompiledFunction	protected
+rawLinAlgRank	CompiledFunction	protected
+rawLinAlgRankProfile	CompiledFunction	protected
+rawLinAlgSolve	CompiledFunction	protected
+rawLinAlgSolveInvertible	CompiledFunction	protected
+rawLinAlgSubMult	CompiledFunction	protected
+rawLocalRing	CompiledFunction	protected
+rawLowerP	CompiledFunction	protected
+rawMGB	CompiledFunction	protected
+rawMakeMonomial	CompiledFunction	protected
+rawMarkedGB	CompiledFunction	protected
+rawMatrix	CompiledFunction	protected
+rawMatrix1	CompiledFunction	protected
+rawMatrix2	CompiledFunction	protected
+rawMatrixCRA	CompiledFunction	protected
+rawMatrixColumnChange	CompiledFunction	protected
+rawMatrixColumnOperation2	CompiledFunction	protected
+rawMatrixColumnScale	CompiledFunction	protected
+rawMatrixColumnSwap	CompiledFunction	protected
+rawMatrixCompress	CompiledFunction	protected
+rawMatrixContract	CompiledFunction	protected
+rawMatrixDiff	CompiledFunction	protected
+rawMatrixEntry	CompiledFunction	protected
+rawMatrixRatConversion	CompiledFunction	protected
+rawMatrixReadMsolveFile	CompiledFunction	protected
+rawMatrixReadMsolveString	CompiledFunction	protected
+rawMatrixRemake1	CompiledFunction	protected
+rawMatrixRemake2	CompiledFunction	protected
+rawMatrixRowChange	CompiledFunction	protected
+rawMatrixRowOperation2	CompiledFunction	protected
+rawMatrixRowScale	CompiledFunction	protected
+rawMatrixRowSwap	CompiledFunction	protected
+rawMaximalIndependentSets	CompiledFunction	protected
+rawMemoryUsageStatus	CompiledFunction	protected
+rawMinimalBetti	CompiledFunction	protected
+rawMinors	CompiledFunction	protected
+rawModuleTensor	CompiledFunction	protected
+rawMonoid	CompiledFunction	protected
+rawMonoidNumberOfBlocks	CompiledFunction	protected
+rawMonomialDivide	CompiledFunction	protected
+rawMonomialDivides	CompiledFunction	protected
+rawMonomialIdeal	CompiledFunction	protected
+rawMonomialIdealLCM	CompiledFunction	protected
+rawMonomialIdealToMatrix	CompiledFunction	protected
+rawMonomialMinimalPrimes	CompiledFunction	protected
+rawMonomialOrdering	CompiledFunction	protected
+rawMonomialOrderingToMatrix	CompiledFunction	protected
+rawMonomials	CompiledFunction	protected
+rawMultiDegree	CompiledFunction	protected
+rawMultiplicativeGenerator	CompiledFunction	protected
+rawMutableComplex	CompiledFunction	protected
+rawMutableIdentity	CompiledFunction	protected
+rawMutableMatrix	CompiledFunction	protected
+rawMutableMatrixFillRandom	CompiledFunction	protected
+rawMutableMatrixFillRandomDensity	CompiledFunction	protected
+rawMutableMatrixIsDense	CompiledFunction	protected
+rawNCBasis	CompiledFunction	protected
+rawNCFreeAlgebra	CompiledFunction	protected
+rawNCGroebnerBasisTwoSided	CompiledFunction	protected
+rawNCReductionTwoSided	CompiledFunction	protected
+rawNorm	CompiledFunction	protected
+rawNumberOfColumns	CompiledFunction	protected
+rawNumberOfInvertibleVariables	CompiledFunction	protected
+rawNumberOfRows	CompiledFunction	protected
+rawNumberOfVariables	CompiledFunction	protected
+rawNumerator	CompiledFunction	protected
+rawNumgens	CompiledFunction	protected
+rawPairs	CompiledFunction	protected
+rawPathTracker	CompiledFunction	protected
+rawPathTrackerPrecookedSLPs	CompiledFunction	protected
+rawPathTrackerProjective	CompiledFunction	protected
+rawPermuteColumns	CompiledFunction	protected
+rawPermuteRows	CompiledFunction	protected
+rawPfaffian	CompiledFunction	protected
+rawPfaffians	CompiledFunction	protected
+rawPointArray	CompiledFunction	protected
+rawPointArrayLookup	CompiledFunction	protected
+rawPointArrayLookupOrAppend	CompiledFunction	protected
+rawPolynomialRing	CompiledFunction	protected
+rawPowerMod	CompiledFunction	protected
+rawProductMonomialOrdering	CompiledFunction	protected
+rawPromote	CompiledFunction	protected
+rawPruneBetti	CompiledFunction	protected
+rawPruneComplex	CompiledFunction	protected
+rawPruningMorphism	CompiledFunction	protected
+rawPseudoRemainder	CompiledFunction	protected
+rawQQ	CompiledFunction	protected
+rawQR	CompiledFunction	protected
+rawQuotientRing	CompiledFunction	protected
+rawRR	CompiledFunction	protected
+rawRRi	CompiledFunction	protected
+rawRadical	CompiledFunction	protected
+rawRandomCC	CompiledFunction	protected
+rawRandomConstantMatrix	CompiledFunction	protected
+rawRandomInitialize	CompiledFunction	protected
+rawRandomQQ	CompiledFunction	protected
+rawRandomRRNormal	CompiledFunction	protected
+rawRandomRRUniform	CompiledFunction	protected
+rawRandomZZ	CompiledFunction	protected
+rawRank	CompiledFunction	protected
+rawReduceByPivots	CompiledFunction	protected
+rawRefinePT	CompiledFunction	protected
+rawRemoveContent	CompiledFunction	protected
+rawRemoveMonomialFactors	CompiledFunction	protected
+rawRemoveScalarMultiples	CompiledFunction	protected
+rawReshape	CompiledFunction	protected
+rawResolution	CompiledFunction	protected
+rawResolutionGetFree	CompiledFunction	protected
+rawResolutionGetMatrix	CompiledFunction	protected
+rawResolutionGetMatrix2	CompiledFunction	protected
+rawResolutionGetMutableMatrix2B	CompiledFunction	protected
+rawResolutionGetMutableMatrixB	CompiledFunction	protected
+rawResolutionStatusLevel	CompiledFunction	protected
+rawRing	CompiledFunction	protected
+rawRingElementCRA	CompiledFunction	protected
+rawRingElementRatConversion	CompiledFunction	protected
+rawRingM2FreeAlgebraQuotient	CompiledFunction	protected
+rawRingMap	CompiledFunction	protected
+rawRingMapEval	CompiledFunction	protected
+rawRingVar	CompiledFunction	protected
+rawRoots	CompiledFunction	protected
+rawSLEvaluator	CompiledFunction	protected
+rawSLEvaluatorEvaluate	CompiledFunction	protected
+rawSLEvaluatorSpecialize	CompiledFunction	protected
+rawSLP	CompiledFunction	protected
+rawSLPDetGate	CompiledFunction	protected
+rawSLPDivideGate	CompiledFunction	protected
+rawSLPInputGate	CompiledFunction	protected
+rawSLPProductGate	CompiledFunction	protected
+rawSLPSumGate	CompiledFunction	protected
+rawSLProgram	CompiledFunction	protected
+rawSLPsetOutputPositions	CompiledFunction	protected
+rawSVD	CompiledFunction	protected
+rawSaturate	CompiledFunction	protected
+rawSchreyerSource	CompiledFunction	protected
+rawSchurDimension	CompiledFunction	protected
+rawSchurFromPartition	CompiledFunction	protected
+rawSchurRing	CompiledFunction	protected
+rawSchurRing1	CompiledFunction	protected
+rawSchurSnRing	CompiledFunction	protected
+rawSchurSnTensorMult	CompiledFunction	protected
+rawSelectByDegrees	CompiledFunction	protected
+rawSetMatrixEntry	CompiledFunction	protected
+rawSetMatrixValues	CompiledFunction	protected
+rawSetParametersPT	CompiledFunction	protected
+rawShowComputation	CompiledFunction	protected
+rawSkewPolynomialRing	CompiledFunction	protected
+rawSmithNormalForm	CompiledFunction	protected
+rawSolvableAlgebra	CompiledFunction	protected
+rawSortColumns	CompiledFunction	protected
+rawSortColumns2	CompiledFunction	protected
+rawSource	CompiledFunction	protected
+rawSparseListFormMonomial	CompiledFunction	protected
+rawSparseMatrix1	CompiledFunction	protected
+rawSparseMatrix2	CompiledFunction	protected
+rawSplitContent	CompiledFunction	protected
+rawStartComputation	CompiledFunction	protected
+rawStatus1	CompiledFunction	protected
+rawStatus2	CompiledFunction	protected
+rawStatusResolution	CompiledFunction	protected
+rawStronglyStableClosure	CompiledFunction	protected
+rawSubduction	CompiledFunction	protected
+rawSubduction1	CompiledFunction	protected
+rawSubmatrix	CompiledFunction	protected
+rawSubmodule	CompiledFunction	protected
+rawSymmetricPower	CompiledFunction	protected
+rawSyzygy	CompiledFunction	protected
+rawTarget	CompiledFunction	protected
+rawTensor	CompiledFunction	protected
+rawTerm	CompiledFunction	protected
+rawTermCount	CompiledFunction	protected
+rawToCC	CompiledFunction	protected
+rawToInteger	CompiledFunction	protected
+rawToRR	CompiledFunction	protected
+rawToRRi	CompiledFunction	protected
+rawToRational	CompiledFunction	protected
+rawTopCoefficients	CompiledFunction	protected
+rawTowerQuotientRing	CompiledFunction	protected
+rawTowerRing	CompiledFunction	protected
+rawTowerRingAdjoinVariables	CompiledFunction	protected
+rawTowerTranslatePoly	CompiledFunction	protected
+rawTriangularSolve	CompiledFunction	protected
+rawVarMonomial	CompiledFunction	protected
+rawWedgeProduct	CompiledFunction	protected
+rawWeightRange	CompiledFunction	protected
+rawWeylAlgebra	CompiledFunction	protected
+rawZZ	CompiledFunction	protected
+rawZZfactor	CompiledFunction	protected
+rawZZisPrime	CompiledFunction	protected
+rawZZisProbablePrime	CompiledFunction	protected
+rawZZp	CompiledFunction	protected
+rawZero	CompiledFunction	protected
+read	CompiledFunction	protected
+readDirectory	CompiledFunction	protected
+readHistory	CompiledFunction	protected
+readlink	CompiledFunction	protected
+realPart0	CompiledFunction	protected
+realpath	CompiledFunction	protected
+recursionDepth	CompiledFunction	protected
+recursionLimit	ZZ	
+regex	CompiledFunction	
+registerFinalizer	CompiledFunction	
+registerFinalizerForPointer	CompiledFunction	protected
+regularizedBeta	CompiledFunction	
+regularizedGamma	CompiledFunction	
+relativizeFilename	CompiledFunction	protected
+remove	CompiledFunction	protected
+removeAttribute	FunctionClosure	
+removeDirectory	CompiledFunction	protected
+removeFile	CompiledFunction	protected
+reorganize	CompiledFunction	protected
+replace	CompiledFunction	
+restarted	Boolean	
+restarting	Boolean	
+return	Keyword	protected
+reverse	CompiledFunction	protected
+right	CompiledFunction	protected
+round0	CompiledFunction	protected
+run	CompiledFunction	protected
+runBasicTests	CompiledFunction	protected
+runEndFunctions	FunctionClosure	
+runSimpleString	CompiledFunction	protected
+runStartFunctions	FunctionClosure	
+runString	unbound	
+scan	CompiledFunction	protected
+scanPairs	CompiledFunction	protected
+schedule	CompiledFunction	protected
+scriptCommandLine	List	
+sec	CompiledFunction	
+sech	CompiledFunction	
+segmentationFault	CompiledFunction	protected
+select	CompiledFunction	
+selectPairs	CompiledFunction	protected
+separate	CompiledFunction	
+sequence	CompiledFunction	protected
+serialNumber	CompiledFunction	protected
+set	CompiledFunction	
+setAttribute	FunctionClosure	
+setEcho	CompiledFunction	protected
+setFactoryGFtableDirectory	CompiledFunction	protected
+setGroupID	CompiledFunction	protected
+setIOExclusive	CompiledFunction	protected
+setIOSynchronized	CompiledFunction	protected
+setIOUnSynchronized	CompiledFunction	protected
+shield	Keyword	protected
+sign0	CompiledFunction	protected
+simpleInput	CompiledFunction	protected
+simpleLoad	CompiledFunction	protected
+simpleToString	CompiledFunction	protected
+sin	CompiledFunction	
+sinh	CompiledFunction	
+size2	CompiledFunction	protected
+sleep	CompiledFunction	protected
+spin	CompiledFunction	protected
+splice	CompiledFunction	protected
+sqrt	CompiledFunction	
+srcdirs	List	
+srcversion	String	
+stack	CompiledFunction	protected
+stacktrace	CompiledFunction	
+startFunctions	List	
+startupString	String	protected
+stderr	File	protected
+stdio	File	protected
+step	Keyword	protected
+stopIfError	Keyword	protected
+stringWidth	CompiledFunction	protected
+stringlen	CompiledFunction	protected
+subsetRRi	CompiledFunction	protected
+substring	CompiledFunction	protected
+symbol	Keyword	protected
+symbolBody	CompiledFunction	protected
+symlinkFile	CompiledFunction	protected
+synonym	unbound	
+take	CompiledFunction	protected
+tally	CompiledFunction	protected
+tan	CompiledFunction	
+tanh	CompiledFunction	
+taskResult	CompiledFunction	protected
+testCatch	CompiledFunction	protected
+texmacsmode	Boolean	
+then	Keyword	protected
+threadLocal	Keyword	protected
+threadTest	CompiledFunction	protected
+throw	Keyword	protected
+time	Keyword	protected
+times	CompiledFunction	protected
+timing	Keyword	protected
+to	Keyword	protected
+toAbsolutePath	FunctionClosure	
+toCC	CompiledFunction	protected
+toExternalString0	CompiledFunction	protected
+toList1	CompiledFunction	protected
+toRR	CompiledFunction	protected
+toRRi	CompiledFunction	protected
+toSequence	CompiledFunction	protected
+topBuilddir	Nothing	
+topLevelMode	Symbol	
+topLevelTeXmacs	CompiledFunction	protected
+topSrcdir	Nothing	
+true	Boolean	protected
+try	Keyword	protected
+tryLoad	FunctionClosure	
+typicalValues	MutableHashTable	protected
+uncurry	CompiledFunction	protected
+unhex	CompiledFunction	protected
+unsequence	CompiledFunction	protected
+unstack	CompiledFunction	protected
+use	FunctionClosure	
+userpath	List	
+utf8	CompiledFunction	protected
+utf8check	CompiledFunction	protected
+utf8substring	CompiledFunction	protected
+value	CompiledFunction	
+value'	CompiledFunction	protected
+values	CompiledFunction	protected
+version	HashTable	protected
+wait	CompiledFunction	protected
+when	Keyword	protected
+while	Keyword	protected
+wrap	CompiledFunction	protected
+xmlAddAttribute	CompiledFunction	protected
+xmlAddElement	CompiledFunction	protected
+xmlAddText	CompiledFunction	protected
+xmlDocDump	CompiledFunction	protected
+xmlFirstAttribute	CompiledFunction	protected
+xmlFirstChild	CompiledFunction	protected
+xmlGetContent	CompiledFunction	protected
+xmlGetName	CompiledFunction	protected
+xmlGetNext	CompiledFunction	protected
+xmlIsElement	CompiledFunction	protected
+xmlIsText	CompiledFunction	protected
+xmlNewRoot	CompiledFunction	protected
+xmlParse	CompiledFunction	protected
+xmlType	CompiledFunction	protected
+xmlTypes	CompiledFunction	protected
+xor	Keyword	protected
+youngest	CompiledFunction	protected
+zeta	CompiledFunction	
+{	Keyword	protected
+|	Keyword	protected
+|-	Keyword	protected
+|-=	Keyword	protected
+|=	Keyword	protected
+|>	Keyword	protected
+|_	Keyword	protected
+|_=	Keyword	protected
+||	Keyword	protected
+||=	Keyword	protected
+}	Keyword	protected
+~	Keyword	protected
+·	Keyword	protected
+·=	Keyword	protected
+⊠	Keyword	protected
+⊠=	Keyword	protected
+⧢	Keyword	protected
+⧢=	Keyword	protected
