@@ -415,7 +415,7 @@ def parseUnit (r : Reader) (stopAtEnd : Bool := true) : UnitResult :=
   -- every statement uses at least one token
   readAll stopAtEnd (r.state.tokens.length + 1) r []
 
-def parseString (source : String) (synonyms : Synonyms := []) : UnitResult :=
+def parseSource (source : String) (synonyms : Synonyms := []) : UnitResult :=
   parseUnit ((Reader.ofString source).withSynonyms synonyms)
 
 end M2Core

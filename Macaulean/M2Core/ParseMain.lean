@@ -267,13 +267,13 @@ def run (args : List String) : IO UInt32 := do
   if let some file := o.batch then
     let text ← IO.FS.readFile file
     for source in text.splitOn "\x00" do
-      IO.print (parseString source synonyms).render
+      IO.print (parseSource source synonyms).render
       IO.println "%%"
     return 0
   if !o.exprs.isEmpty then
     let mut failed := false
     for e in o.exprs do
-      let r := parseString e synonyms
+      let r := parseSource e synonyms
       IO.print r.render
       failed := failed || r.error.isSome
     return if failed then 1 else 0

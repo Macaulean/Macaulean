@@ -8,14 +8,15 @@ sides, and the two are compared. Acceptance is compared too: M2Core must reject
 a source exactly when M2 reports a syntax or lexical error (errors that only the
 binder raises count as accepted).
 
-Case sets (default: all but `corpus`):
+Case sets (default: the first three and `toplevel`):
   hand     a fixed list
   pairs    every pair of operators and keyword forms
   fuzz     random token strings (acceptance) and random expressions (grouping)
+  toplevel random newlines in top-level text: statement splitting
   programs every statement of the stage programs (MacauleanTest/M2Core/programs)
   corpus   every statement of a `m2core-parse --dump` file (--dump FILE)
 
-usage: diff_grouping.py [--sets hand,pairs,fuzz] [--seed N] [--count N]
+usage: diff_grouping.py [--sets hand,pairs,fuzz,toplevel] [--seed N] [--count N]
                         [--parser PATH] [--m2 M2] [--dump FILE --m2-src DIR]
 """
 import argparse, collections, json, os, random, re, subprocess, sys
@@ -236,6 +237,26 @@ def matches(ours, theirs):
     return len(ours) == len(theirs) and all(map(matches, ours, theirs))
 
 
+# --- synonyms (m2/exports.m2) ------------------------------------------------
+
+SYNONYMS = {}
+
+
+def load_synonyms(m2_src):
+    """`export {"gens" => "generators", …}`: M2 prints the target's name."""
+    text = open(os.path.join(m2_src, "m2", "exports.m2"), encoding="utf-8").read()
+    block = text[text.index("-- synonyms:"):]
+    block = block[:block.index("\n}")]
+    SYNONYMS.update(re.findall(r'"([^"]+)"\s*=>\s*"([^"]+)"', block))
+
+
+def resolve(t):
+    """Replace synonyms in a tree by their targets."""
+    if isinstance(t, str):
+        return SYNONYMS.get(t, t)
+    return [resolve(x) for x in t]
+
+
 # --- running the two parsers ------------------------------------------------
 
 BIND_ERRORS = [
@@ -349,6 +370,11 @@ HAND = [
     "while a b", "for a b", "try a except b", "a ! ! b", "a , , b", "a ;; b", ";a",
     "x∞ + ∞", "α β γ", "a·b ⊠ c ⧢ d", "a→b", "× a", "x'' y$1", "a<|b|>c", "a|b|>",
     "x -> x^*", "a ^* _* ^~ _~ !", "a ^! _!", "a _! b", "a ===b =!= c != d",
+    # every synonym of a keyword that Core exports, against its precedence
+    "a ⊗ b ⊗ c + d", "a ← b ← c", "a → b → c", "a ⇒ b ⇒ c", "a ≠ b ≠ c", "a ⊕ b ⊕ c * d",
+    "a ≪ b ≪ c", "a ≫ b ≫ c", "a ∧ b ∧ c == d", "a ∨ b ∨ c and d", "a ≤ b ≤ c", "a ≥ b ≥ c",
+    "a ⊢ b ⊢ c", "⊢ a", "≪ a", "≤ a b", "≥ a", "threadVariable x", "threadLocal x",
+    "gens a + det b", "ℤ a ∞",
 ]
 
 
@@ -432,6 +458,84 @@ def random_expr(rng, depth):
     return form.format(e(), e(), e())
 
 
+# Statements that are harmless to evaluate, for the top-level newline rules.
+FORMS = ["1 + 2", "- 3", "{ 1 , 2 }", "( 1 ; 2 )", "1 , 2", "if false then 1 else 2",
+         "if true then 1", "try 1 else 2", "try 1 then 2 else 3", "while false do 1",
+         "while false list 1 do 2", "for i from 1 to 2 list i do 3", "for i in { 1 } do i",
+         "new MutableHashTable from { }", "new Type of HashTable", "qx = 1", "qy -> qy",
+         "catch 1", "not true", "symbol qz", "print 1", "[ 1 ]", "1 .. 3", "5 !",
+         "elapsedTiming 1", "( if false then 1\n else 2 )", "( 1 +\n 2 )"]
+
+
+def toplevel_cases(rng, count):
+    cases = []
+    for _ in range(count):
+        words = []
+        for k in range(rng.randint(1, 3)):
+            words += ([rng.choice([";", "\n"])] if k else []) + rng.choice(FORMS).split(" ")
+        text = ""
+        for w in words:
+            text += ("\n" if text and rng.random() < 0.2 else " " if text else "") + w
+        cases.append(text)
+    return cases
+
+
+def toplevel_m2(m2, work, cases):
+    """Per case: (number of statements read, whether M2 reported a syntax error).
+    Each case is `input` from a file, so that an error ends only that case, and
+    the statements read are counted by the change of `lineNumber`."""
+    cases = ["1"] + cases                       # calibrates the count
+    script = []
+    for i, case in enumerate(cases):
+        path = os.path.join(work, f"top{i}.m2")
+        with open(path, "w") as f:
+            f.write(case + "\n")
+        script.append(f'stderr << "@@{i} " << lineNumber << "@@" << endl;\ninput "{path}"\n')
+    script.append(f'stderr << "@@{len(cases)} " << lineNumber << "@@" << endl;\nexit 0\n')
+    run = subprocess.run([m2, "-q", "--silent", "--no-readline", "--no-debug"],
+                         input="".join(script).encode(), capture_output=True, cwd=work,
+                         timeout=1800)
+    text = run.stderr.decode("utf-8", "replace")
+    pieces = re.split(r"@@(\d+) (\d+)@@\n", text)
+    marks = {int(pieces[i]): (int(pieces[i + 1]), pieces[i + 2])
+             for i in range(1, len(pieces), 3)}
+    offset = marks[1][0] - marks[0][0] - 1
+    results = []
+    for i in range(1, len(cases)):
+        if i not in marks or i + 1 not in marks:
+            results.append(None)
+            continue
+        line, output = marks[i]
+        bad = re.search(r"error: (syntax error|missing semicolon|expected \")", output)
+        results.append((marks[i + 1][0] - line - offset, bool(bad)))
+    return results
+
+
+def compare_toplevel(parser, m2, work, cases, verbose):
+    ours = run_ours(parser, work, cases)
+    stats = collections.Counter()
+    failures = []
+    for case, block, theirs in zip(cases, ours, toplevel_m2(m2, work, cases)):
+        lines = block.split("\n") if block else []
+        rejected = any(l.startswith("error ") for l in lines)
+        if theirs is None:
+            stats["MISMATCH no answer from M2"] += 1
+            failures.append((case, block, theirs))
+        elif rejected and theirs[1]:
+            stats["both reject"] += 1
+        elif not rejected and not theirs[1] and len(lines) == theirs[0]:
+            stats["same number of statements"] += 1
+        else:
+            stats["MISMATCH"] += 1
+            failures.append((case, block, theirs))
+    print(f"== top-level splitting: {len(cases)} cases")
+    for key, n in sorted(stats.items()):
+        print(f"   {n:7d}  {key}")
+    for case, block, theirs in failures[:verbose]:
+        print(f"   case {case!r}\n     ours: {block!r}\n     M2 (statements, error): {theirs}")
+    return len(failures)
+
+
 def corpus_cases(dump, m2_src):
     """The text of every statement of a dump, with M2Core's tree for it."""
     files = {}
@@ -467,11 +571,12 @@ def expected_of_block(block):
         return None if len(lines) == 1 else "multi"
     if len(lines) != 1 or lines[0].endswith(" ;"):
         return "multi"
-    return convert(read_sexpr(lines[0]))
+    return convert(resolve(read_sexpr(lines[0])))
 
 
-# `try … except` does not exist in 1.25.11, the installed oracle.
-SKEW = re.compile(r"\bexcept\b")
+# Known differences of 1.25.11, the installed oracle, from 1.26.06: it has no
+# `try … except`, `trap`, `finish` or `·=`, and its `~` is a postfix operator.
+SKEW = re.compile(r"\b(except|trap|finish)\b|·=|(?<![\^_])~(?!=)")
 
 
 def judge(src, exp, kind, text):
@@ -529,7 +634,7 @@ def compare(label, sources, expected, m2, work, verbose, names=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sets", default="hand,pairs,fuzz")
+    ap.add_argument("--sets", default="hand,pairs,fuzz,toplevel")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--count", type=int, default=10000)
     ap.add_argument("--parser", default=os.path.join(REPO, ".lake/build/bin/m2core-parse"))
@@ -542,6 +647,7 @@ def main():
     work = os.path.abspath(os.path.join(REPO, ".lake", "m2core-diff"))
     os.makedirs(work, exist_ok=True)
     rng = random.Random(args.seed)
+    load_synonyms(args.m2_src)
     failures = 0
     for name in args.sets.split(","):
         if name in ("corpus", "programs"):
@@ -557,10 +663,14 @@ def main():
                      # never hand M2 text that could touch the system if misread
                      if not re.search(r"\b(removeFile|removeDirectory|run|exec|fork|kill)\b", c[1])]
             sources = ["x -> (\n" + text + "\n)" for _, text, _ in cases]
-            expected = [["function", convert(read_sexpr(tree))] for _, _, tree in cases]
+            expected = [["function", convert(resolve(read_sexpr(tree)))] for _, _, tree in cases]
             names = [where + "  " + text[:100] for where, text, _ in cases]
             failures += compare(name + " statements", sources, expected, args.m2, work,
                                 args.verbose, names)
+            continue
+        if name == "toplevel":
+            failures += compare_toplevel(args.parser, args.m2, work,
+                                         toplevel_cases(rng, args.count), args.verbose)
             continue
         if name == "hand":
             sets = [("hand", [wrap(c) for c in HAND])]

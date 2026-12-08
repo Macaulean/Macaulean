@@ -9,8 +9,15 @@ lists one parenthesized tree per statement (`;` marks a statement ended by one)
 and then the error, if there is one. To accept new output, run
 `lake exe m2core-parse --tree FILE.m2 > FILE.expected` and review the diff.
 
-The grouping in these files was checked against a real Macaulay2 with
-`scripts/m2core/diff_grouping.py --sets programs`.
+Two checks against a real Macaulay2 keep the expected files honest:
+
+    python3 scripts/m2core/diff_grouping.py --sets programs      -- grouping
+    lake exe m2core-parse --json r.json MacauleanTest/M2Core/programs/m1/*.m2
+    python3 scripts/m2core/check_parse_errors.py r.json .        -- error positions
+
+Grouping is not compared where M2 1.25.11 differs from the 1.26.06 source
+(`except`, `trap`, `finish`, `~`, `·=`) or where its binder rejects the
+statement.
 -/
 
 namespace MacauleanTest.M2CoreParse
@@ -85,7 +92,7 @@ private def row (name : String) : Nat × Nat × Nat :=
 /-! ## Positions -/
 
 private def errorOf (source : String) : String :=
-  match (parseString source).error with
+  match (parseSource source).error with
   | some e => toString e
   | none => "ok"
 
@@ -96,9 +103,9 @@ private def errorOf (source : String) : String :=
 
 /-! ## The front end runs in the kernel -/
 
-example : (parseString "-2^2").render = "(- (^ 2 2))\n" := by decide +kernel
+example : (parseSource "-2^2").render = "(- (^ 2 2))\n" := by decide +kernel
 
-example : (parseString "f = x -> (y := x; y + 1);\nif true then 2 else \"s\"").render
+example : (parseSource "f = x -> (y := x; y + 1);\nif true then 2 else \"s\"").render
     = "(= f (-> x (paren (; (:= y x) (+ y 1))))) ;\n(if true 2 \"s\")\n" := by
   decide +kernel
 
@@ -106,7 +113,7 @@ example : (parseString "f = x -> (y := x; y + 1);\nif true then 2 else \"s\"").r
 
 /-- The number of statements, and whether there was an error. -/
 private def statementsOf (source : String) : Nat × Bool :=
-  let r := parseString source
+  let r := parseSource source
   (r.statements.length, r.error.isSome)
 
 private def long (n : Nat) (head item tail : String) : String :=
