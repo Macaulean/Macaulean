@@ -34,7 +34,7 @@ jobs:
             cat "$setting" > ci-evidence/userns-policy-after.txt
             cmp ci-evidence/userns-policy-before.txt ci-evidence/userns-policy-after.txt
           fi
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           build: 'false'
           test: 'false'
