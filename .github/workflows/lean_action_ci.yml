@@ -17,7 +17,7 @@ jobs:
           apt-get install -y curl nodejs python3
       - name: Check the Macaulay2 package
         run: cd m2 && M2 --stop -e 'check "Macaulean"' -e 'exit 0'
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           test: 'false'
       - name: Validate intent integration
